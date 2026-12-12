@@ -14,6 +14,8 @@ import '../../../views/style.dart';
 import '../controllers/home_controller.dart';
 import '../models/home_model.dart';
 import 'bottom_navigation.dart';
+import 'admin_home.dart';
+import 'admin_workspace_pages.dart';
 import 'graphic_design_queue.dart';
 import 'people_directory.dart';
 import 'super_admin_home.dart';
@@ -28,9 +30,14 @@ class HomeShell extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16),
         children: [
           Heading(tr2('Quick create', 'إنشاء سريع')),
-          for (final k in Kind.values.where(
-            (kind) => kind != Kind.clientContact && m.role.creates(kind),
-          ))
+          for (final k
+              in (m.role == Role.admin
+                      ? [Kind.project, Kind.task, Kind.announcement]
+                      : Kind.values)
+                  .where(
+                    (kind) =>
+                        kind != Kind.clientContact && m.role.creates(kind),
+                  ))
             ListTile(
               leading: Icon(iconFor(k)),
               title: Text(
@@ -75,22 +82,47 @@ class HomeShell extends StatelessWidget {
       init: HomeController(app),
       builder: (controller) {
         final tab = controller.selected.value;
+        final isAdmin = m.role == Role.admin;
         final items = [
           (HomeTab.dashboard, Icons.home_outlined, tr2('Home', 'الرئيسية')),
-          (HomeTab.workspace, Icons.grid_view, tr2('Workspace', 'مساحة العمل')),
+          isAdmin
+              ? (
+                  HomeTab.workspace,
+                  Icons.folder_outlined,
+                  tr2('Projects', 'المشاريع'),
+                )
+              : (
+                  HomeTab.workspace,
+                  Icons.grid_view,
+                  tr2('Workspace', 'مساحة العمل'),
+                ),
           (HomeTab.create, Icons.add_circle_outline, tr2('New', 'إنشاء')),
           (
             HomeTab.people,
-            m.role.leads
+            isAdmin
+                ? Icons.bar_chart_outlined
+                : m.role.leads
                 ? Icons.groups_outlined
                 : Icons.calendar_month_outlined,
-            m.role.leads ? tr2('Team', 'الفريق') : tr2('Calendar', 'التقويم'),
+            isAdmin
+                ? tr2('Reports', 'التقارير')
+                : m.role.leads
+                ? tr2('Team', 'الفريق')
+                : tr2('Calendar', 'التقويم'),
           ),
           (HomeTab.profile, Icons.person_outline, tr2('Profile', 'حسابي')),
         ];
         final index = items.indexWhere((item) => item.$1 == tab);
         void select(int index) {
           FocusManager.instance.primaryFocus?.unfocus();
+          if (isAdmin && items[index].$1 == HomeTab.workspace) {
+            openList(Kind.project);
+            return;
+          }
+          if (isAdmin && items[index].$1 == HomeTab.people) {
+            Get.to(() => const AdminReports());
+            return;
+          }
           controller.select(
             items[index].$1,
             m,
@@ -102,7 +134,19 @@ class HomeShell extends StatelessWidget {
         final body = switch (tab) {
           HomeTab.workspace => const WorkspaceView(),
           HomeTab.people => const TeamView(),
+          HomeTab.profile when m.role == Role.admin => AdminProfile(
+            member: m,
+            onBack: () => select(0),
+          ),
           HomeTab.profile => const ProfileView(),
+          _ when m.role == Role.admin => AdminHome(
+            onWorkspace: () => Get.to(
+              () => PageFrame(
+                tr2('Workspace', 'مساحة العمل'),
+                const WorkspaceView(),
+              ),
+            ),
+          ),
           _ when app.demo && m.role == Role.designer3d => PavilionDesignerHome(
             m,
           ),

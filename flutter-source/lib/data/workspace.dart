@@ -18,6 +18,7 @@ abstract class Workspace {
   Future<List<Member>> team(Member me);
   Future<void> create(Member me, Entry entry);
   Future<void> advance(Member me, Entry before, String state, String reason);
+  Future<void> updatePrintJob(Member me, Entry before, Data changes);
   Future<Entry> updateProjectStage(
     Member me,
     Entry project,
@@ -65,6 +66,25 @@ class DemoWorkspace implements Workspace {
           : <Entry>[] {
     if (seeded && !rows.any((entry) => entry.id == 'harbour-launch')) {
       rows.addAll(demoClientPortfolio());
+    }
+    if (seeded && namespace == 'offline.sample') {
+      for (final fixture in demoLeaveRequests(DateTime.now())) {
+        final index = rows.indexWhere((entry) => entry.id == fixture.id);
+        if (index < 0) {
+          rows.add(fixture);
+        } else if (!rows[index].fields.containsKey('leaveType')) {
+          final saved = rows[index];
+          rows[index] = Entry.from(saved.id, {
+            ...saved.json,
+            'fields': {
+              ...saved.fields,
+              ...fixture.fields,
+              'start': saved.fields['start'],
+              'due': saved.fields['due'],
+            },
+          });
+        }
+      }
     }
     if (seeded &&
         !rows.any(
@@ -276,6 +296,14 @@ class DemoWorkspace implements Workspace {
   }
 
   @override
+  Future<void> updatePrintJob(Member me, Entry before, Data changes) async {
+    final index = rows.indexWhere((row) => row.id == before.id);
+    if (index < 0) throw StateError('missing');
+    rows[index] = _changePrintJob(rows[index], before, me, changes);
+    await _save();
+  }
+
+  @override
   Future<void> advance(
     Member me,
     Entry before,
@@ -315,6 +343,35 @@ class DemoWorkspace implements Workspace {
   Future<void> rename(Member me, String name) async {
     await prefs.setString('$namespace.name.${me.uid}', name);
   }
+}
+
+Entry _changePrintJob(Entry latest, Entry before, Member member, Data changes) {
+  if (member.role != Role.admin ||
+      latest.kind != Kind.printJob ||
+      !latest.visible(member)) {
+    throw StateError('access');
+  }
+  if (latest.revision != before.revision) throw StateError('conflict');
+  final validDimensions =
+      changes.length == 2 &&
+      const ['width', 'height'].every((key) {
+        final value = changes[key];
+        return value is num &&
+            value.isFinite &&
+            value > 0 &&
+            value <= 1000000000;
+      });
+  final validCheck =
+      changes.length == 1 &&
+      const [
+        'colourProofVerified',
+        'dispatchConfirmed',
+      ].contains(changes.keys.single) &&
+      changes.values.single is bool;
+  if (!validDimensions && !validCheck) {
+    throw ArgumentError('print job change');
+  }
+  return latest.next(latest.status, changes);
 }
 
 Data historyChanges(Entry e, String state, String reason, Member me) => {
@@ -458,6 +515,18 @@ class FireWorkspace implements Workspace {
         ref,
         latest.next(state, historyChanges(latest, state, reason, me)).json,
       );
+    });
+  }
+
+  @override
+  Future<void> updatePrintJob(Member me, Entry before, Data changes) async {
+    final ref = records(me).doc(before.id);
+    await db.runTransaction((transaction) async {
+      final data = (await transaction.get(ref)).data();
+      if (data == null) throw StateError('missing');
+      final latest = Entry.from(before.id, data);
+      final updated = _changePrintJob(latest, before, me, changes);
+      transaction.update(ref, updated.json);
     });
   }
 

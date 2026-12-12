@@ -976,27 +976,35 @@ class _ProjectCardStack extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final layers = math.min(count, 5);
+    final direction = Directionality.of(context) == TextDirection.rtl ? -1 : 1;
     return Stack(
       clipBehavior: Clip.none,
       children: [
         for (var layer = layers - 1; layer > 0; layer--)
           PositionedDirectional(
-            start: -2.0 * layer,
-            end: 2.0 * layer,
-            top: -2.0 * layer,
-            bottom: 2.0 * layer,
-            child: DecoratedBox(
+            start: -2.0 * (layer - 1),
+            end: 2.0 * (layer - 1),
+            top: -12.0 - 3.0 * (layer - 1),
+            bottom: 12.0 + 3.0 * (layer - 1),
+            child: Transform.rotate(
               key: ValueKey('project-card-layer-$layer'),
-              decoration: BoxDecoration(
-                color: const Color(0xff385f83),
-                border: Border.all(color: const Color(0xff7292b1)),
-                borderRadius: BorderRadius.circular(12),
+              angle: direction * (0.09 + 0.025 * (layer - 1)),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: Color.lerp(
+                    const Color(0xff365f83),
+                    const Color(0xff294d72),
+                    (layer - 1) / 3,
+                  ),
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
             ),
           ),
         Container(
           key: const ValueKey('project-card-layer-0'),
-          width: 111,
+          width: 116,
+          constraints: const BoxConstraints(minHeight: 90),
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
             color: const Color(0xff23496e),
@@ -1009,11 +1017,11 @@ class _ProjectCardStack extends StatelessWidget {
             children: [
               Image.asset(
                 'assets/brand/logo.png',
-                height: 26,
-                width: 19,
+                height: 24,
+                width: 17,
                 fit: BoxFit.contain,
               ),
-              const SizedBox(height: 5),
+              const SizedBox(height: 8),
               Text(
                 tr2('Week ending', 'نهاية الأسبوع'),
                 style: const TextStyle(color: Color(0xffd5e3ef), fontSize: 10),
@@ -1025,6 +1033,7 @@ class _ProjectCardStack extends StatelessWidget {
                 style: const TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
+                  fontSize: 16,
                 ),
               ),
             ],

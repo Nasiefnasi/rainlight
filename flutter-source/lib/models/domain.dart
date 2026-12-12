@@ -356,6 +356,13 @@ const modules = <Kind, Module>{
         InputType.number,
         true,
       ),
+      FieldSpec(
+        'bleed',
+        Label('Bleed (cm)', 'هوامش القص (سم)'),
+        InputType.number,
+      ),
+      FieldSpec('finishing', Label('Finishing', 'التشطيب')),
+      FieldSpec('machine', Label('Machine', 'الآلة')),
       due,
       notes,
     ],
@@ -399,6 +406,11 @@ const modules = <Kind, Module>{
     Kind.leave,
     Label('Leave', 'الإجازات'),
     [
+      FieldSpec(
+        'leaveType',
+        Label('Leave type', 'نوع الإجازة'),
+        InputType.text,
+      ),
       start,
       FieldSpec(
         'due',
@@ -406,6 +418,17 @@ const modules = <Kind, Module>{
         InputType.date,
         true,
       ),
+      FieldSpec(
+        'workingDays',
+        Label('Working days', 'أيام العمل'),
+        InputType.number,
+      ),
+      FieldSpec(
+        'workingHours',
+        Label('Working hours', 'ساعات العمل'),
+        InputType.number,
+      ),
+      FieldSpec('cover', Label('Cover', 'البديل'), InputType.text),
       FieldSpec('reason', Label('Reason', 'السبب'), InputType.multiline, true),
     ],
     ['pending', 'approved', 'rejected'],
@@ -554,6 +577,12 @@ List<String> actionsFor(Entry e, Member m) {
     return [];
   }
   if (e.kind == Kind.leave || e.kind == Kind.expense) {
+    if (e.kind == Kind.leave &&
+        e.status == 'rejected' &&
+        m.role == Role.admin &&
+        m.uid != e.owner) {
+      return ['approved'];
+    }
     return m.role.manages && m.uid != e.owner && e.status == 'pending'
         ? ['approved', 'rejected']
         : [];

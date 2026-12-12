@@ -81,6 +81,7 @@ service cloud.firestore {
     function transition(d,b){let k=d.kind;let a=d.status;return
      (k=='artwork' && ((a=='clientReview' && role()=='client' && b in ['approved','revisionRequested'])||(a=='internalReview' && manager() && b in ['clientReview','revisionRequested'])||(a in ['draft','revisionRequested'] && role()!='client' && (lead()||uid()==d.owner) && b=='internalReview'))) ||
      (k in ['leave','expense'] && a=='pending' && manager() && uid()!=d.owner && b in ['approved','rejected']) ||
+     (k=='leave' && a=='rejected' && role()=='admin' && uid()!=d.owner && b=='approved') ||
      (k=='attendance' && uid()==d.owner && a=='checkedIn' && b=='checkedOut') ||
      (k=='notification' && uid()==d.owner && a=='unread' && b=='read') ||
      (role()!='client' && (lead()||uid()==d.owner||uid() in d.assignees) && regularTransition(k,a,b));}
@@ -153,10 +154,22 @@ service cloud.firestore {
         n.status=='approved' && changes.hasOnly(['history','confirmedAt']) &&
         fields.confirmedAt==d.fields.proposedAt && futureSlot(fields.confirmedAt)));
     }
+    function printDimensionsEdit(d,n){
+     return role()=='admin' && d.kind=='printJob' && n.status==d.status &&
+       n.fields.diff(d.fields).affectedKeys().hasOnly(['width','height']) &&
+       n.fields.width is number && n.fields.width>0 && n.fields.width<=1000000000 &&
+       n.fields.height is number && n.fields.height>0 && n.fields.height<=1000000000;
+    }
+    function printCheckEdit(d,n){
+     let keys=n.fields.diff(d.fields).affectedKeys();
+     return role()=='admin' && d.kind=='printJob' && n.status==d.status &&
+       ((keys.hasOnly(['colourProofVerified']) && n.fields.colourProofVerified is bool) ||
+        (keys.hasOnly(['dispatchConfirmed']) && n.fields.dispatchConfirmed is bool));
+    }
     allow read: if visible(resource.data);
     allow create: if active() && role()!='outsideEmployee' && creator(request.resource.data.kind) && validCreate(request.resource.data);
     function validCreate(d){return d.keys().hasOnly(['kind','owner','fields','projectId','readers','assignees','created','updated','revision','title','status']) && d.revision==1 && d.owner==uid() && d.title is string && d.title.size()>0 && d.title.size()<=160 && d.fields is map && !d.fields.keys().hasAny(['workflow_planning','workflow_brandingDone','workflow_brandingAccepted','workflow_structureDone','workflow_structureAccepted','workflow_presentation','workflow_clientApproval','workflow_clientApprovalRecorded','workflow_production']) && !('history' in d.fields) && d.readers is list && d.assignees is list && d.readers.hasAll(d.assignees) && uid() in d.readers && d.status==initial(d.kind) && audience(d) && (d.kind!='meetingRequest' || validMeetingRequest(d)) && (d.kind!='clientContact' || validClientContact(d)) && (!('clientContactId' in d.fields) || (d.fields.clientContactId is string && validProjectClient(d))) && (!('sourceArtworkId' in d.fields) || (d.kind in ['file','printJob'] && d.fields.sourceArtworkId is string && productionSource(d))) && (d.kind!='attendance' || id.matches('shift-'+uid()+'-[0-9]{4}-[0-9]{2}-[0-9]{2}'));}
-    allow update: if visible(resource.data) && role()!='outsideEmployee' && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['revision','fields','updated','status']) && request.resource.data.revision==resource.data.revision+1 && (resource.data.kind=='meetingRequest' ? meetingTransition(resource.data,request.resource.data) : ((resource.data.kind=='project' && projectWorkflow(resource.data,request.resource.data,id)) || (request.resource.data.fields.diff(resource.data.fields).affectedKeys().hasOnly(['history']) && transition(resource.data,request.resource.data.status) && validHistory(resource.data,request.resource.data))));
+    allow update: if visible(resource.data) && role()!='outsideEmployee' && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['revision','fields','updated','status']) && request.resource.data.revision==resource.data.revision+1 && (resource.data.kind=='meetingRequest' ? meetingTransition(resource.data,request.resource.data) : (printDimensionsEdit(resource.data,request.resource.data) || printCheckEdit(resource.data,request.resource.data) || (resource.data.kind=='project' && projectWorkflow(resource.data,request.resource.data,id)) || (request.resource.data.fields.diff(resource.data.fields).affectedKeys().hasOnly(['history']) && transition(resource.data,request.resource.data.status) && validHistory(resource.data,request.resource.data))));
    }
   }
  }

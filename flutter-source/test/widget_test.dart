@@ -100,7 +100,27 @@ void main() {
             (e) => e.id == request.id,
           );
           expect(current.status, status);
-          expect(actionsFor(current, viewer), isEmpty);
+          expect(
+            actionsFor(current, viewer),
+            status == 'rejected' && viewer.role == Role.admin
+                ? ['approved']
+                : isEmpty,
+          );
+        }
+        if (status == 'rejected') {
+          final admin = approvers[1];
+          final rejected = (await workspace.watch(admin).first).singleWhere(
+            (entry) => entry.id == request.id,
+          );
+          await workspace.advance(admin, rejected, 'approved', '');
+          final approved = (await workspace.watch(admin).first).singleWhere(
+            (entry) => entry.id == request.id,
+          );
+          expect(approved.status, 'approved');
+          expect(
+            (approved.fields['history'] as List).first['reason'],
+            'Decision',
+          );
         }
       }
     },
@@ -323,13 +343,14 @@ void main() {
     await controller.explore(Role.superAdmin);
     await tester.pumpWidget(const RainlightApp());
     await tester.pumpAndSettle();
-    openRecord(
-      controller.of(Kind.printJob).singleWhere((entry) => entry.id == 'signs'),
-    );
+    openList(Kind.printJob);
+    await tester.pumpAndSettle();
+    expect(find.text('Printing jobs'), findsOneWidget);
+    await tester.tap(find.text('Welcome panels'));
     await tester.pumpAndSettle();
     expect(find.text('Welcome panels'), findsOneWidget);
     expect(find.text('Sample design preview'), findsOneWidget);
-    expect(find.text('Print specifications'), findsOneWidget);
+    expect(find.text('Dimensions'), findsOneWidget);
     expect(find.text('Vinyl'), findsOneWidget);
     expect(find.widgetWithText(FilledButton, 'In progress'), findsOneWidget);
   });
@@ -340,6 +361,36 @@ void main() {
       Role.designer3d,
       Role.teamLeader,
     });
+  });
+
+  test('Only Admin can update print dimensions and quality checks', () async {
+    final prefs = await SharedPreferences.getInstance();
+    final workspace = DemoWorkspace(prefs);
+    final admin = demoTeam[Role.admin.index];
+    final job = workspace.rows.singleWhere((entry) => entry.id == 'signs');
+    await expectLater(
+      workspace.updatePrintJob(demoTeam[Role.superAdmin.index], job, {
+        'width': 300,
+        'height': 150,
+      }),
+      throwsStateError,
+    );
+    await workspace.updatePrintJob(admin, job, {'width': 300, 'height': 150});
+    await expectLater(
+      workspace.updatePrintJob(admin, job, {'dispatchConfirmed': true}),
+      throwsStateError,
+    );
+    final updated = workspace.rows.singleWhere((entry) => entry.id == job.id);
+    await workspace.updatePrintJob(admin, updated, {
+      'colourProofVerified': true,
+    });
+    final saved = DemoWorkspace(
+      prefs,
+    ).rows.singleWhere((entry) => entry.id == job.id);
+    expect(saved.fields, containsPair('width', 300));
+    expect(saved.fields, containsPair('height', 150));
+    expect(saved.fields, containsPair('colourProofVerified', true));
+    expect(saved.status, job.status);
   });
 
   testWidgets(
@@ -468,11 +519,44 @@ void main() {
           expect(find.text('Branding items'), findsOneWidget);
           await t.tap(find.byTooltip('Profile'));
         } else {
-          expect(find.textContaining('Welcome,'), findsOneWidget);
-          await t.tap(find.byIcon(Icons.grid_view).last);
-          await t.pumpAndSettle();
-          expect(find.text('Event operations'), findsOneWidget);
-          await t.tap(find.byIcon(Icons.person_outline).last);
+          if (role == Role.admin) {
+            expect(find.text('Operations overview'), findsOneWidget);
+            expect(find.text('DESIGN THROUGHPUT'), findsOneWidget);
+            expect(find.byTooltip('Leave approvals'), findsNothing);
+            await t.scrollUntilVisible(find.text('Leave approvals'), 240);
+            await t.tap(find.text('Leave approvals'));
+            await t.pumpAndSettle();
+            expect(
+              find.text('No leave requests awaiting approval.'),
+              findsOneWidget,
+            );
+            await t.tap(find.text('Approved'));
+            await t.pumpAndSettle();
+            expect(find.text('No approved requests yet.'), findsOneWidget);
+            await t.tap(find.text('Rejected'));
+            await t.pumpAndSettle();
+            expect(find.text('No rejected requests yet.'), findsOneWidget);
+            await t.tap(find.text('Pending'));
+            await t.pumpAndSettle();
+            expect(
+              find.text('No leave requests awaiting approval.'),
+              findsOneWidget,
+            );
+            await t.pageBack();
+            await t.pumpAndSettle();
+            await t.tap(find.byTooltip('Projects'));
+            await t.pumpAndSettle();
+            expect(find.text('Projects').hitTestable(), findsWidgets);
+            await t.pageBack();
+            await t.pumpAndSettle();
+            await t.tap(find.byTooltip('Profile'));
+          } else {
+            expect(find.textContaining('Welcome,'), findsOneWidget);
+            await t.tap(find.byIcon(Icons.grid_view).last);
+            await t.pumpAndSettle();
+            expect(find.text('Event operations'), findsOneWidget);
+            await t.tap(find.byIcon(Icons.person_outline).last);
+          }
         }
         await t.pumpAndSettle();
         await t.tap(find.text('Language and theme'));
