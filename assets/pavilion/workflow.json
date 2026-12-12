@@ -1,0 +1,4720 @@
+{
+ "brief": {
+  "role": "3D Designer",
+  "title": "Pavilion design handoff",
+  "subtitle": "Rayan · Assigned by Samira Ali",
+  "back": "70:2",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     0,
+     "Prepare presentation"
+    ]
+   },
+   {
+    "type": "render",
+    "args": []
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Project",
+       "Afterlight Design Forum"
+      ],
+      [
+       "Priority",
+       "High"
+      ],
+      [
+       "PDF due",
+       "Fri, 18 Dec · 12:00 GST"
+      ],
+      [
+       "CAD due",
+       "Fri, 18 Dec · 17:00 GST"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "heading",
+    "args": [
+     "Work brief"
+    ]
+   },
+   {
+    "type": "paragraph",
+    "args": [
+     "Present the approved pavilion model, confirm the branding surfaces, then prepare its dimensioned CAD drawing for the client."
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "Project website",
+     "afterlight.example/pavilion · Sample reference",
+     "description",
+     "overlay:website"
+    ]
+   },
+   {
+    "type": "heading",
+    "args": [
+     "Delivery milestones"
+    ]
+   },
+   {
+    "type": "milestones",
+    "args": [
+     0
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "Approved source model",
+     "Pavilion_v04.glb · 24 MB · Three camera views",
+     "view in ar",
+     "overlay:model"
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "CAD preparation tips",
+     "File size, units, sheet size and references",
+     "help outline",
+     "overlay:tips"
+    ]
+   }
+  ],
+  "footer": [
+   "Attach PDF presentation",
+   "pdfPick1"
+  ]
+ },
+ "website": {
+  "role": "Project reference",
+  "title": "Project website",
+  "subtitle": "Afterlight Design Forum · Sample website",
+  "back": "back",
+  "body": [
+   {
+    "type": "notice",
+    "args": [
+     "Website address",
+     "afterlight.example/pavilion"
+    ]
+   },
+   {
+    "type": "render",
+    "args": []
+   },
+   {
+    "type": "heading",
+    "args": [
+     "Afterlight pavilion"
+    ]
+   },
+   {
+    "type": "paragraph",
+    "args": [
+     "Event design reference for the entrance fascia, partner strip and visitor wayfinding."
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Project",
+       "AF–018 · Dubai"
+      ],
+      [
+       "Client",
+       "Forma Studio"
+      ],
+      [
+       "Scope",
+       "Pavilion design and branding"
+      ]
+     ]
+    ]
+   }
+  ],
+  "footer": [
+   "Back to task",
+   "close"
+  ]
+ },
+ "tips": {
+  "role": "3D studio",
+  "title": "CAD preparation tips",
+  "subtitle": "Before submitting the drawing",
+  "back": "back",
+  "body": [
+   {
+    "type": "notice",
+    "args": [
+     "Check the file size",
+     "Confirm the DWG size after export. Remove unused objects if the file is unexpectedly large."
+    ]
+   },
+   {
+    "type": "notice",
+    "args": [
+     "Check units and dimensions",
+     "Draw the model 1:1 in millimetres. Check the 6,000 × 4,000 mm footprint against the approved presentation."
+    ]
+   },
+   {
+    "type": "notice",
+    "args": [
+     "Set the sheet and scale",
+     "Use the A1 sheet for this sample job. Preview the 1:50 plot and check that dimensions and labels are readable."
+    ]
+   },
+   {
+    "type": "notice",
+    "args": [
+     "Include the right references",
+     "Resolve external references and identify any linked assets. Match the model, presentation and CAD revision in the filename."
+    ]
+   }
+  ],
+  "footer": [
+   "Back to drawing",
+   "close"
+  ]
+ },
+ "pdfPick1": {
+  "role": "3D Designer",
+  "title": "Choose presentation",
+  "subtitle": "Afterlight pavilion · P01",
+  "back": "back",
+  "body": [
+   {
+    "type": "notice",
+    "args": [
+     "Sample file picker",
+     "Select the presentation PDF for model M04."
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     1,
+     0,
+     "pdfReady1"
+    ]
+   }
+  ],
+  "footer": [
+   "Cancel",
+   "back"
+  ]
+ },
+ "pdfReady1": {
+  "role": "3D Designer",
+  "title": "Presentation attached",
+  "subtitle": "AF–018 · Approved model M04",
+  "back": "back",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     1,
+     "Ready for team review"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     1,
+     0,
+     "overlay:pdf11"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Team reviewer",
+       "Raya Saleh · 3D Lead"
+      ],
+      [
+       "Branding designer",
+       "Lina Mansour"
+      ],
+      [
+       "Client reviewer",
+       "Noor Haddad · Forma Studio"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "Project website",
+     "afterlight.example/pavilion · Sample reference",
+     "description",
+     "overlay:website"
+    ]
+   }
+  ],
+  "footer": [
+   "Send to team reviewer",
+   "teamWait1"
+  ]
+ },
+ "teamWait1": {
+  "role": "3D Designer",
+  "title": "Awaiting team approval",
+  "subtitle": "Afterlight pavilion · M04 / P01",
+  "back": "back",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     1,
+     "Awaiting team approval"
+    ]
+   },
+   {
+    "type": "notice",
+    "args": [
+     "Current reviewer",
+     "Raya Saleh has the presentation for review."
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     1,
+     0,
+     "overlay:pdf11"
+    ]
+   },
+   {
+    "type": "milestones",
+    "args": [
+     1
+    ]
+   },
+   {
+    "type": "handoff",
+    "args": [
+     "Open team member review",
+     "teamReview1"
+    ]
+   }
+  ],
+  "footer": [
+   "View task status",
+   "status_teamWait1"
+  ]
+ },
+ "teamReview1": {
+  "role": "Team member · Raya Saleh",
+  "title": "Review 3D presentation",
+  "subtitle": "Afterlight pavilion · M04 / P01",
+  "back": "back",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     1,
+     "Team member approval"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     1,
+     0,
+     "overlay:pdf11"
+    ]
+   },
+   {
+    "type": "notice",
+    "args": [
+     "Team review focus",
+     "Check the camera views, entrance layout and drawing brief against model M04."
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "File owner",
+       "Rayan · 3D Designer"
+      ],
+      [
+       "Team reviewer",
+       "Raya Saleh"
+      ],
+      [
+       "Branding reviewer",
+       "Lina Mansour"
+      ],
+      [
+       "Client",
+       "Noor Haddad"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "button",
+    "args": [
+     "Request presentation changes",
+     "teamChanges"
+    ]
+   }
+  ],
+  "footer": [
+   "Approve & hand off to branding",
+   "brandWait1"
+  ]
+ },
+ "brandWait1": {
+  "role": "3D team review",
+  "title": "Handed to branding",
+  "subtitle": "Afterlight pavilion · M04 / P01",
+  "back": "back",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     2,
+     "Handed to branding"
+    ]
+   },
+   {
+    "type": "notice",
+    "args": [
+     "Current reviewer",
+     "Lina Mansour has the presentation for review."
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     1,
+     0,
+     "overlay:pdf11"
+    ]
+   },
+   {
+    "type": "milestones",
+    "args": [
+     2
+    ]
+   },
+   {
+    "type": "handoff",
+    "args": [
+     "Open branding designer review",
+     "brandReview1"
+    ]
+   }
+  ],
+  "footer": [
+   "View task status",
+   "status_brandWait1"
+  ]
+ },
+ "brandReview1": {
+  "role": "Graphic Designer · Lina Mansour",
+  "title": "Review branding handoff",
+  "subtitle": "Afterlight pavilion · M04 / P01",
+  "back": "70:3",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     2,
+     "Branding review"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     1,
+     0,
+     "overlay:pdf11"
+    ]
+   },
+   {
+    "type": "notice",
+    "args": [
+     "Branding review focus",
+     "Confirm the entrance fascia, wayfinding and partner strip are ready to show the client."
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "File owner",
+       "Rayan · 3D Designer"
+      ],
+      [
+       "Team reviewer",
+       "Raya Saleh"
+      ],
+      [
+       "Branding reviewer",
+       "Lina Mansour"
+      ],
+      [
+       "Client",
+       "Noor Haddad"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "button",
+    "args": [
+     "Request presentation changes",
+     "brandChanges"
+    ]
+   }
+  ],
+  "footer": [
+   "Confirm branding & send to client",
+   "pdfWait1"
+  ]
+ },
+ "pdfWait1": {
+  "role": "Branding designer",
+  "title": "Client presentation review",
+  "subtitle": "Afterlight pavilion · M04 / P01",
+  "back": "back",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     3,
+     "Client presentation review"
+    ]
+   },
+   {
+    "type": "notice",
+    "args": [
+     "Current reviewer",
+     "Noor Haddad has the presentation for review."
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     1,
+     0,
+     "overlay:pdf11"
+    ]
+   },
+   {
+    "type": "milestones",
+    "args": [
+     3
+    ]
+   },
+   {
+    "type": "handoff",
+    "args": [
+     "Open client review inbox",
+     "inbox_pdf1"
+    ]
+   }
+  ],
+  "footer": [
+   "View task status",
+   "status_pdfWait1"
+  ]
+ },
+ "clientPdf1": {
+  "role": "Client · Forma Studio",
+  "title": "Approve the presentation",
+  "subtitle": "Afterlight pavilion · M04 / P01",
+  "back": "32:533",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     3,
+     "Client PDF decision"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     1,
+     0,
+     "overlay:pdf11"
+    ]
+   },
+   {
+    "type": "notice",
+    "args": [
+     "Client approval scope",
+     "Approve the visual presentation. The dimensioned CAD drawing will arrive for a separate decision."
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "File owner",
+       "Rayan · 3D Designer"
+      ],
+      [
+       "Team reviewer",
+       "Raya Saleh"
+      ],
+      [
+       "Branding reviewer",
+       "Lina Mansour"
+      ],
+      [
+       "Client",
+       "Noor Haddad"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "button",
+    "args": [
+     "Request presentation changes",
+     "pdfChanges"
+    ]
+   }
+  ],
+  "footer": [
+   "Approve PDF presentation",
+   "pdfOK1"
+  ]
+ },
+ "pdfOK1": {
+  "role": "Client · Forma Studio",
+  "title": "Presentation approved",
+  "subtitle": "Afterlight pavilion · M04 / P01",
+  "back": "32:533",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     4,
+     "PDF approved · CAD pending"
+    ]
+   },
+   {
+    "type": "notice",
+    "args": [
+     "Client decision recorded",
+     "Noor Haddad approved AF018_M04_P01.pdf. Rayan can now submit the matching CAD drawing.",
+     "ok"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "PDF decision",
+       "Approved"
+      ],
+      [
+       "CAD decision",
+       "Not submitted"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "handoff",
+    "args": [
+     "Open Rayan’s CAD handoff",
+     "cadPrep1"
+    ]
+   }
+  ],
+  "footer": [
+   "View task status",
+   "status_pdfOK1"
+  ]
+ },
+ "cadPrep1": {
+  "role": "3D Designer",
+  "title": "Prepare the CAD drawing",
+  "subtitle": "Afterlight pavilion · M04 / P01",
+  "back": "back",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     4,
+     "Presentation approved"
+    ]
+   },
+   {
+    "type": "notice",
+    "args": [
+     "CAD submission unlocked",
+     "Attach the dimensioned pavilion drawing for a separate client sign-off.",
+     "ok"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Approved PDF",
+       "AF018_M04_P01.pdf"
+      ],
+      [
+       "CAD format",
+       "DWG"
+      ],
+      [
+       "Deliver by",
+       "Fri, 18 Dec · 17:00 GST"
+      ],
+      [
+       "Drawing footprint",
+       "6,000 × 4,000 mm"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "CAD preparation tips",
+     "File size, units, sheet size and references",
+     "help outline",
+     "overlay:tips"
+    ]
+   }
+  ],
+  "footer": [
+   "Choose CAD file",
+   "cadPick11"
+  ]
+ },
+ "pdf11": {
+  "role": "Presentation viewer",
+  "title": "Afterlight pavilion",
+  "subtitle": "AF018_M04_P01.pdf · Page 1 of 3",
+  "back": "back",
+  "body": [
+   {
+    "type": "render",
+    "args": []
+   },
+   {
+    "type": "notice",
+    "args": [
+     "Pavilion concept",
+     "Entrance, reception and identity surfaces for the Afterlight Design Forum.",
+     "dark"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Source model",
+       "M04"
+      ],
+      [
+       "Presentation",
+       "P01"
+      ],
+      [
+       "Prepared by",
+       "Rayan · 3D Designer"
+      ]
+     ]
+    ]
+   }
+  ],
+  "footer": [
+   "Next page",
+   "swap:pdf21"
+  ]
+ },
+ "pdf21": {
+  "role": "Presentation viewer",
+  "title": "Branding surfaces",
+  "subtitle": "AF018_M04_P01.pdf · Page 2 of 3",
+  "back": "back",
+  "body": [
+   {
+    "type": "notice",
+    "args": [
+     "Entrance fascia",
+     "Centre the event title on the continuous face above the entrance.",
+     "dark"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "01 · Entrance",
+       "Event title and client mark"
+      ],
+      [
+       "02 · Wayfinding",
+       "Direction and entry labels"
+      ],
+      [
+       "03 · Partner strip",
+       "Sponsor spacing for review"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "button",
+    "args": [
+     "Previous page",
+     "swap:pdf11"
+    ]
+   }
+  ],
+  "footer": [
+   "Next page",
+   "swap:pdf31"
+  ]
+ },
+ "pdf31": {
+  "role": "Presentation viewer",
+  "title": "Drawing brief",
+  "subtitle": "AF018_M04_P01.pdf · Page 3 of 3",
+  "back": "back",
+  "body": [
+   {
+    "type": "plan",
+    "args": []
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Model footprint",
+       "6,000 × 4,000 mm"
+      ],
+      [
+       "CAD deliverable",
+       "Dimensioned DWG"
+      ],
+      [
+       "Sheet",
+       "A1 · 1:50 plot"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "button",
+    "args": [
+     "Previous page",
+     "swap:pdf21"
+    ]
+   }
+  ],
+  "footer": [
+   "Close presentation",
+   "close"
+  ]
+ },
+ "cadPick11": {
+  "role": "3D Designer",
+  "title": "Choose CAD file",
+  "subtitle": "Afterlight pavilion · M04 / P01 / C01",
+  "back": "back",
+  "body": [
+   {
+    "type": "notice",
+    "args": [
+     "Sample drawing picker",
+     "Check the filename, size and revision before attaching the drawing."
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     true,
+     1,
+     1,
+     "cadFile11"
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "CAD preparation tips",
+     "File size, units, sheet size and references",
+     "help outline",
+     "overlay:tips"
+    ]
+   }
+  ],
+  "footer": [
+   "Cancel",
+   "back"
+  ]
+ },
+ "cadFile11": {
+  "role": "3D Designer",
+  "title": "CAD drawing attached",
+  "subtitle": "Afterlight pavilion · M04 / P01 / C01",
+  "back": "back",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     4,
+     "Ready for client CAD review"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     true,
+     1,
+     1,
+     "overlay:plan11"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "File size",
+       "18.6 MB"
+      ],
+      [
+       "Format",
+       "AutoCAD drawing (.dwg)"
+      ],
+      [
+       "Revision",
+       "M04 / P01 / C01"
+      ],
+      [
+       "Model units / scale",
+       "Millimetres · 1:1"
+      ],
+      [
+       "Pavilion footprint",
+       "6,000 × 4,000 mm"
+      ],
+      [
+       "Sheet / plot scale",
+       "A1 · 841 × 594 mm · 1:50"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "Approved presentation",
+     "AF018_M04_P01.pdf",
+     "picture as pdf",
+     "overlay:pdf11"
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "CAD preparation tips",
+     "File size, units, sheet size and references",
+     "help outline",
+     "overlay:tips"
+    ]
+   }
+  ],
+  "footer": [
+   "Send CAD for client approval",
+   "cadWait11"
+  ]
+ },
+ "cadWait11": {
+  "role": "3D Designer",
+  "title": "Client CAD review",
+  "subtitle": "Afterlight pavilion · M04 / P01 / C01",
+  "back": "back",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     4,
+     "Client CAD review"
+    ]
+   },
+   {
+    "type": "notice",
+    "args": [
+     "Current reviewer",
+     "Noor Haddad has the CAD drawing for review."
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     true,
+     1,
+     1,
+     "overlay:plan11"
+    ]
+   },
+   {
+    "type": "milestones",
+    "args": [
+     4
+    ]
+   },
+   {
+    "type": "handoff",
+    "args": [
+     "Open client review inbox",
+     "inbox_cad11"
+    ]
+   }
+  ],
+  "footer": [
+   "View task status",
+   "status_cadWait11"
+  ]
+ },
+ "clientCad11": {
+  "role": "Client · Forma Studio",
+  "title": "Review CAD drawing",
+  "subtitle": "Afterlight pavilion · M04 / P01 / C01",
+  "back": "32:533",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     4,
+     "Client CAD decision"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     true,
+     1,
+     1,
+     "overlay:plan11"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "File size",
+       "18.6 MB"
+      ],
+      [
+       "Format",
+       "AutoCAD drawing (.dwg)"
+      ],
+      [
+       "Revision",
+       "M04 / P01 / C01"
+      ],
+      [
+       "Model units / scale",
+       "Millimetres · 1:1"
+      ],
+      [
+       "Pavilion footprint",
+       "6,000 × 4,000 mm"
+      ],
+      [
+       "Sheet / plot scale",
+       "A1 · 841 × 594 mm · 1:50"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "Approved presentation",
+     "AF018_M04_P01.pdf",
+     "picture as pdf",
+     "overlay:pdf11"
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "CAD preparation tips",
+     "File size, units, sheet size and references",
+     "help outline",
+     "overlay:tips"
+    ]
+   },
+   {
+    "type": "button",
+    "args": [
+     "Request CAD changes",
+     "cadChanges11"
+    ]
+   }
+  ],
+  "footer": [
+   "Approve CAD drawing",
+   "done11"
+  ]
+ },
+ "done11": {
+  "role": "Delivery record",
+  "title": "3D handoff complete",
+  "subtitle": "Afterlight pavilion · M04 / P01 / C01",
+  "back": "back",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     5,
+     "Client approved both files"
+    ]
+   },
+   {
+    "type": "notice",
+    "args": [
+     "Complete",
+     "Noor Haddad approved the presentation and the matching CAD drawing.",
+     "ok"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     1,
+     0,
+     "overlay:pdf11"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     true,
+     1,
+     1,
+     "overlay:plan11"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Team approval",
+       "Raya Saleh"
+      ],
+      [
+       "Branding handoff",
+       "Lina Mansour"
+      ],
+      [
+       "Client PDF",
+       "Approved · P01"
+      ],
+      [
+       "Client CAD",
+       "Approved · C01"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "milestones",
+    "args": [
+     5
+    ]
+   }
+  ],
+  "footer": [
+   "View completed task",
+   "status_done11"
+  ]
+ },
+ "plan11": {
+  "role": "Drawing viewer",
+  "title": "Pavilion plan",
+  "subtitle": "AF018_M04_P01_C01.dwg",
+  "back": "back",
+  "body": [
+   {
+    "type": "plan",
+    "args": []
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "File size",
+       "18.6 MB"
+      ],
+      [
+       "Format",
+       "AutoCAD drawing (.dwg)"
+      ],
+      [
+       "Revision",
+       "M04 / P01 / C01"
+      ],
+      [
+       "Model units / scale",
+       "Millimetres · 1:1"
+      ],
+      [
+       "Pavilion footprint",
+       "6,000 × 4,000 mm"
+      ],
+      [
+       "Sheet / plot scale",
+       "A1 · 841 × 594 mm · 1:50"
+      ]
+     ]
+    ]
+   }
+  ],
+  "footer": [
+   "Close drawing",
+   "close"
+  ]
+ },
+ "cadPick12": {
+  "role": "3D Designer",
+  "title": "Choose CAD file",
+  "subtitle": "Afterlight pavilion · M04 / P01 / C02",
+  "back": "back",
+  "body": [
+   {
+    "type": "notice",
+    "args": [
+     "Sample drawing picker",
+     "Check the filename, size and revision before attaching the drawing."
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     true,
+     1,
+     2,
+     "cadFile12"
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "CAD preparation tips",
+     "File size, units, sheet size and references",
+     "help outline",
+     "overlay:tips"
+    ]
+   }
+  ],
+  "footer": [
+   "Cancel",
+   "back"
+  ]
+ },
+ "cadFile12": {
+  "role": "3D Designer",
+  "title": "CAD drawing attached",
+  "subtitle": "Afterlight pavilion · M04 / P01 / C02",
+  "back": "back",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     4,
+     "Ready for client CAD review"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     true,
+     1,
+     2,
+     "overlay:plan12"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "File size",
+       "19.1 MB"
+      ],
+      [
+       "Format",
+       "AutoCAD drawing (.dwg)"
+      ],
+      [
+       "Revision",
+       "M04 / P01 / C02"
+      ],
+      [
+       "Model units / scale",
+       "Millimetres · 1:1"
+      ],
+      [
+       "Pavilion footprint",
+       "6,000 × 4,000 mm"
+      ],
+      [
+       "Sheet / plot scale",
+       "A1 · 841 × 594 mm · 1:50"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "Approved presentation",
+     "AF018_M04_P01.pdf",
+     "picture as pdf",
+     "overlay:pdf11"
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "CAD preparation tips",
+     "File size, units, sheet size and references",
+     "help outline",
+     "overlay:tips"
+    ]
+   }
+  ],
+  "footer": [
+   "Send CAD for client approval",
+   "cadWait12"
+  ]
+ },
+ "cadWait12": {
+  "role": "3D Designer",
+  "title": "Client CAD review",
+  "subtitle": "Afterlight pavilion · M04 / P01 / C02",
+  "back": "back",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     4,
+     "Client CAD review"
+    ]
+   },
+   {
+    "type": "notice",
+    "args": [
+     "Current reviewer",
+     "Noor Haddad has the CAD drawing for review."
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     true,
+     1,
+     2,
+     "overlay:plan12"
+    ]
+   },
+   {
+    "type": "milestones",
+    "args": [
+     4
+    ]
+   },
+   {
+    "type": "handoff",
+    "args": [
+     "Open client review inbox",
+     "inbox_cad12"
+    ]
+   }
+  ],
+  "footer": [
+   "View task status",
+   "status_cadWait12"
+  ]
+ },
+ "clientCad12": {
+  "role": "Client · Forma Studio",
+  "title": "Review CAD drawing",
+  "subtitle": "Afterlight pavilion · M04 / P01 / C02",
+  "back": "32:533",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     4,
+     "Client CAD decision"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     true,
+     1,
+     2,
+     "overlay:plan12"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "File size",
+       "19.1 MB"
+      ],
+      [
+       "Format",
+       "AutoCAD drawing (.dwg)"
+      ],
+      [
+       "Revision",
+       "M04 / P01 / C02"
+      ],
+      [
+       "Model units / scale",
+       "Millimetres · 1:1"
+      ],
+      [
+       "Pavilion footprint",
+       "6,000 × 4,000 mm"
+      ],
+      [
+       "Sheet / plot scale",
+       "A1 · 841 × 594 mm · 1:50"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "Approved presentation",
+     "AF018_M04_P01.pdf",
+     "picture as pdf",
+     "overlay:pdf11"
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "CAD preparation tips",
+     "File size, units, sheet size and references",
+     "help outline",
+     "overlay:tips"
+    ]
+   }
+  ],
+  "footer": [
+   "Approve CAD drawing",
+   "done12"
+  ]
+ },
+ "done12": {
+  "role": "Delivery record",
+  "title": "3D handoff complete",
+  "subtitle": "Afterlight pavilion · M04 / P01 / C02",
+  "back": "back",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     5,
+     "Client approved both files"
+    ]
+   },
+   {
+    "type": "notice",
+    "args": [
+     "Complete",
+     "Noor Haddad approved the presentation and the matching CAD drawing.",
+     "ok"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     1,
+     0,
+     "overlay:pdf11"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     true,
+     1,
+     2,
+     "overlay:plan12"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Team approval",
+       "Raya Saleh"
+      ],
+      [
+       "Branding handoff",
+       "Lina Mansour"
+      ],
+      [
+       "Client PDF",
+       "Approved · P01"
+      ],
+      [
+       "Client CAD",
+       "Approved · C02"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "milestones",
+    "args": [
+     5
+    ]
+   }
+  ],
+  "footer": [
+   "View completed task",
+   "status_done12"
+  ]
+ },
+ "plan12": {
+  "role": "Drawing viewer",
+  "title": "Pavilion plan",
+  "subtitle": "AF018_M04_P01_C02.dwg",
+  "back": "back",
+  "body": [
+   {
+    "type": "plan",
+    "args": []
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "File size",
+       "19.1 MB"
+      ],
+      [
+       "Format",
+       "AutoCAD drawing (.dwg)"
+      ],
+      [
+       "Revision",
+       "M04 / P01 / C02"
+      ],
+      [
+       "Model units / scale",
+       "Millimetres · 1:1"
+      ],
+      [
+       "Pavilion footprint",
+       "6,000 × 4,000 mm"
+      ],
+      [
+       "Sheet / plot scale",
+       "A1 · 841 × 594 mm · 1:50"
+      ]
+     ]
+    ]
+   }
+  ],
+  "footer": [
+   "Close drawing",
+   "close"
+  ]
+ },
+ "cadChanges11": {
+  "role": "3D Designer",
+  "title": "Revise CAD drawing",
+  "subtitle": "Afterlight pavilion · M04 / P01 / C01",
+  "back": "back",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     4,
+     "PDF approved · CAD changes requested"
+    ]
+   },
+   {
+    "type": "notice",
+    "args": [
+     "Feedback from Noor Haddad",
+     "Clarify the entrance opening on the dimensioned plan and resend the drawing as C02.",
+     "warn"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Approved PDF",
+       "AF018_M04_P01.pdf"
+      ],
+      [
+       "Drawing to replace",
+       "AF018_M04_P01_C01.dwg"
+      ],
+      [
+       "Next revision",
+       "C02"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "CAD preparation tips",
+     "File size, units, sheet size and references",
+     "help outline",
+     "overlay:tips"
+    ]
+   }
+  ],
+  "footer": [
+   "Choose revised CAD file",
+   "cadPick12"
+  ]
+ },
+ "pdfPick2": {
+  "role": "3D Designer",
+  "title": "Choose presentation",
+  "subtitle": "Afterlight pavilion · P02",
+  "back": "back",
+  "body": [
+   {
+    "type": "notice",
+    "args": [
+     "Sample file picker",
+     "Select the presentation PDF for model M04."
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     2,
+     0,
+     "pdfReady2"
+    ]
+   }
+  ],
+  "footer": [
+   "Cancel",
+   "back"
+  ]
+ },
+ "pdfReady2": {
+  "role": "3D Designer",
+  "title": "Presentation attached",
+  "subtitle": "AF–018 · Approved model M04",
+  "back": "back",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     1,
+     "Ready for team review"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     2,
+     0,
+     "overlay:pdf12"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Team reviewer",
+       "Raya Saleh · 3D Lead"
+      ],
+      [
+       "Branding designer",
+       "Lina Mansour"
+      ],
+      [
+       "Client reviewer",
+       "Noor Haddad · Forma Studio"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "Project website",
+     "afterlight.example/pavilion · Sample reference",
+     "description",
+     "overlay:website"
+    ]
+   }
+  ],
+  "footer": [
+   "Send to team reviewer",
+   "teamWait2"
+  ]
+ },
+ "teamWait2": {
+  "role": "3D Designer",
+  "title": "Awaiting team approval",
+  "subtitle": "Afterlight pavilion · M04 / P02",
+  "back": "back",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     1,
+     "Awaiting team approval"
+    ]
+   },
+   {
+    "type": "notice",
+    "args": [
+     "Current reviewer",
+     "Raya Saleh has the presentation for review."
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     2,
+     0,
+     "overlay:pdf12"
+    ]
+   },
+   {
+    "type": "milestones",
+    "args": [
+     1
+    ]
+   },
+   {
+    "type": "handoff",
+    "args": [
+     "Open team member review",
+     "teamReview2"
+    ]
+   }
+  ],
+  "footer": [
+   "View task status",
+   "status_teamWait2"
+  ]
+ },
+ "teamReview2": {
+  "role": "Team member · Raya Saleh",
+  "title": "Review 3D presentation",
+  "subtitle": "Afterlight pavilion · M04 / P02",
+  "back": "back",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     1,
+     "Team member approval"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     2,
+     0,
+     "overlay:pdf12"
+    ]
+   },
+   {
+    "type": "notice",
+    "args": [
+     "Team review focus",
+     "Check the camera views, entrance layout and drawing brief against model M04."
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "File owner",
+       "Rayan · 3D Designer"
+      ],
+      [
+       "Team reviewer",
+       "Raya Saleh"
+      ],
+      [
+       "Branding reviewer",
+       "Lina Mansour"
+      ],
+      [
+       "Client",
+       "Noor Haddad"
+      ]
+     ]
+    ]
+   }
+  ],
+  "footer": [
+   "Approve & hand off to branding",
+   "brandWait2"
+  ]
+ },
+ "brandWait2": {
+  "role": "3D team review",
+  "title": "Handed to branding",
+  "subtitle": "Afterlight pavilion · M04 / P02",
+  "back": "back",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     2,
+     "Handed to branding"
+    ]
+   },
+   {
+    "type": "notice",
+    "args": [
+     "Current reviewer",
+     "Lina Mansour has the presentation for review."
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     2,
+     0,
+     "overlay:pdf12"
+    ]
+   },
+   {
+    "type": "milestones",
+    "args": [
+     2
+    ]
+   },
+   {
+    "type": "handoff",
+    "args": [
+     "Open branding designer review",
+     "brandReview2"
+    ]
+   }
+  ],
+  "footer": [
+   "View task status",
+   "status_brandWait2"
+  ]
+ },
+ "brandReview2": {
+  "role": "Graphic Designer · Lina Mansour",
+  "title": "Review branding handoff",
+  "subtitle": "Afterlight pavilion · M04 / P02",
+  "back": "70:3",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     2,
+     "Branding review"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     2,
+     0,
+     "overlay:pdf12"
+    ]
+   },
+   {
+    "type": "notice",
+    "args": [
+     "Branding review focus",
+     "Confirm the entrance fascia, wayfinding and partner strip are ready to show the client."
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "File owner",
+       "Rayan · 3D Designer"
+      ],
+      [
+       "Team reviewer",
+       "Raya Saleh"
+      ],
+      [
+       "Branding reviewer",
+       "Lina Mansour"
+      ],
+      [
+       "Client",
+       "Noor Haddad"
+      ]
+     ]
+    ]
+   }
+  ],
+  "footer": [
+   "Confirm branding & send to client",
+   "pdfWait2"
+  ]
+ },
+ "pdfWait2": {
+  "role": "Branding designer",
+  "title": "Client presentation review",
+  "subtitle": "Afterlight pavilion · M04 / P02",
+  "back": "back",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     3,
+     "Client presentation review"
+    ]
+   },
+   {
+    "type": "notice",
+    "args": [
+     "Current reviewer",
+     "Noor Haddad has the presentation for review."
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     2,
+     0,
+     "overlay:pdf12"
+    ]
+   },
+   {
+    "type": "milestones",
+    "args": [
+     3
+    ]
+   },
+   {
+    "type": "handoff",
+    "args": [
+     "Open client review inbox",
+     "inbox_pdf2"
+    ]
+   }
+  ],
+  "footer": [
+   "View task status",
+   "status_pdfWait2"
+  ]
+ },
+ "clientPdf2": {
+  "role": "Client · Forma Studio",
+  "title": "Approve the presentation",
+  "subtitle": "Afterlight pavilion · M04 / P02",
+  "back": "32:533",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     3,
+     "Client PDF decision"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     2,
+     0,
+     "overlay:pdf12"
+    ]
+   },
+   {
+    "type": "notice",
+    "args": [
+     "Client approval scope",
+     "Approve the visual presentation. The dimensioned CAD drawing will arrive for a separate decision."
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "File owner",
+       "Rayan · 3D Designer"
+      ],
+      [
+       "Team reviewer",
+       "Raya Saleh"
+      ],
+      [
+       "Branding reviewer",
+       "Lina Mansour"
+      ],
+      [
+       "Client",
+       "Noor Haddad"
+      ]
+     ]
+    ]
+   }
+  ],
+  "footer": [
+   "Approve PDF presentation",
+   "pdfOK2"
+  ]
+ },
+ "pdfOK2": {
+  "role": "Client · Forma Studio",
+  "title": "Presentation approved",
+  "subtitle": "Afterlight pavilion · M04 / P02",
+  "back": "32:533",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     4,
+     "PDF approved · CAD pending"
+    ]
+   },
+   {
+    "type": "notice",
+    "args": [
+     "Client decision recorded",
+     "Noor Haddad approved AF018_M04_P02.pdf. Rayan can now submit the matching CAD drawing.",
+     "ok"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "PDF decision",
+       "Approved"
+      ],
+      [
+       "CAD decision",
+       "Not submitted"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "handoff",
+    "args": [
+     "Open Rayan’s CAD handoff",
+     "cadPrep2"
+    ]
+   }
+  ],
+  "footer": [
+   "View task status",
+   "status_pdfOK2"
+  ]
+ },
+ "cadPrep2": {
+  "role": "3D Designer",
+  "title": "Prepare the CAD drawing",
+  "subtitle": "Afterlight pavilion · M04 / P02",
+  "back": "back",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     4,
+     "Presentation approved"
+    ]
+   },
+   {
+    "type": "notice",
+    "args": [
+     "CAD submission unlocked",
+     "Attach the dimensioned pavilion drawing for a separate client sign-off.",
+     "ok"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Approved PDF",
+       "AF018_M04_P02.pdf"
+      ],
+      [
+       "CAD format",
+       "DWG"
+      ],
+      [
+       "Deliver by",
+       "Fri, 18 Dec · 17:00 GST"
+      ],
+      [
+       "Drawing footprint",
+       "6,000 × 4,000 mm"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "CAD preparation tips",
+     "File size, units, sheet size and references",
+     "help outline",
+     "overlay:tips"
+    ]
+   }
+  ],
+  "footer": [
+   "Choose CAD file",
+   "cadPick21"
+  ]
+ },
+ "pdf12": {
+  "role": "Presentation viewer",
+  "title": "Afterlight pavilion",
+  "subtitle": "AF018_M04_P02.pdf · Page 1 of 3",
+  "back": "back",
+  "body": [
+   {
+    "type": "render",
+    "args": []
+   },
+   {
+    "type": "notice",
+    "args": [
+     "Pavilion concept",
+     "Entrance, reception and identity surfaces for the Afterlight Design Forum.",
+     "dark"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Source model",
+       "M04"
+      ],
+      [
+       "Presentation",
+       "P02"
+      ],
+      [
+       "Prepared by",
+       "Rayan · 3D Designer"
+      ]
+     ]
+    ]
+   }
+  ],
+  "footer": [
+   "Next page",
+   "swap:pdf22"
+  ]
+ },
+ "pdf22": {
+  "role": "Presentation viewer",
+  "title": "Branding surfaces",
+  "subtitle": "AF018_M04_P02.pdf · Page 2 of 3",
+  "back": "back",
+  "body": [
+   {
+    "type": "notice",
+    "args": [
+     "Entrance fascia",
+     "Centre the event title on the continuous face above the entrance.",
+     "dark"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "01 · Entrance",
+       "Event title and client mark"
+      ],
+      [
+       "02 · Wayfinding",
+       "Direction and entry labels"
+      ],
+      [
+       "03 · Partner strip",
+       "Clear space revised"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "button",
+    "args": [
+     "Previous page",
+     "swap:pdf12"
+    ]
+   }
+  ],
+  "footer": [
+   "Next page",
+   "swap:pdf32"
+  ]
+ },
+ "pdf32": {
+  "role": "Presentation viewer",
+  "title": "Drawing brief",
+  "subtitle": "AF018_M04_P02.pdf · Page 3 of 3",
+  "back": "back",
+  "body": [
+   {
+    "type": "plan",
+    "args": []
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Model footprint",
+       "6,000 × 4,000 mm"
+      ],
+      [
+       "CAD deliverable",
+       "Dimensioned DWG"
+      ],
+      [
+       "Sheet",
+       "A1 · 1:50 plot"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "button",
+    "args": [
+     "Previous page",
+     "swap:pdf22"
+    ]
+   }
+  ],
+  "footer": [
+   "Close presentation",
+   "close"
+  ]
+ },
+ "cadPick21": {
+  "role": "3D Designer",
+  "title": "Choose CAD file",
+  "subtitle": "Afterlight pavilion · M04 / P02 / C01",
+  "back": "back",
+  "body": [
+   {
+    "type": "notice",
+    "args": [
+     "Sample drawing picker",
+     "Check the filename, size and revision before attaching the drawing."
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     true,
+     2,
+     1,
+     "cadFile21"
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "CAD preparation tips",
+     "File size, units, sheet size and references",
+     "help outline",
+     "overlay:tips"
+    ]
+   }
+  ],
+  "footer": [
+   "Cancel",
+   "back"
+  ]
+ },
+ "cadFile21": {
+  "role": "3D Designer",
+  "title": "CAD drawing attached",
+  "subtitle": "Afterlight pavilion · M04 / P02 / C01",
+  "back": "back",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     4,
+     "Ready for client CAD review"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     true,
+     2,
+     1,
+     "overlay:plan21"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "File size",
+       "18.8 MB"
+      ],
+      [
+       "Format",
+       "AutoCAD drawing (.dwg)"
+      ],
+      [
+       "Revision",
+       "M04 / P02 / C01"
+      ],
+      [
+       "Model units / scale",
+       "Millimetres · 1:1"
+      ],
+      [
+       "Pavilion footprint",
+       "6,000 × 4,000 mm"
+      ],
+      [
+       "Sheet / plot scale",
+       "A1 · 841 × 594 mm · 1:50"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "Approved presentation",
+     "AF018_M04_P02.pdf",
+     "picture as pdf",
+     "overlay:pdf12"
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "CAD preparation tips",
+     "File size, units, sheet size and references",
+     "help outline",
+     "overlay:tips"
+    ]
+   }
+  ],
+  "footer": [
+   "Send CAD for client approval",
+   "cadWait21"
+  ]
+ },
+ "cadWait21": {
+  "role": "3D Designer",
+  "title": "Client CAD review",
+  "subtitle": "Afterlight pavilion · M04 / P02 / C01",
+  "back": "back",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     4,
+     "Client CAD review"
+    ]
+   },
+   {
+    "type": "notice",
+    "args": [
+     "Current reviewer",
+     "Noor Haddad has the CAD drawing for review."
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     true,
+     2,
+     1,
+     "overlay:plan21"
+    ]
+   },
+   {
+    "type": "milestones",
+    "args": [
+     4
+    ]
+   },
+   {
+    "type": "handoff",
+    "args": [
+     "Open client review inbox",
+     "inbox_cad21"
+    ]
+   }
+  ],
+  "footer": [
+   "View task status",
+   "status_cadWait21"
+  ]
+ },
+ "clientCad21": {
+  "role": "Client · Forma Studio",
+  "title": "Review CAD drawing",
+  "subtitle": "Afterlight pavilion · M04 / P02 / C01",
+  "back": "32:533",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     4,
+     "Client CAD decision"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     true,
+     2,
+     1,
+     "overlay:plan21"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "File size",
+       "18.8 MB"
+      ],
+      [
+       "Format",
+       "AutoCAD drawing (.dwg)"
+      ],
+      [
+       "Revision",
+       "M04 / P02 / C01"
+      ],
+      [
+       "Model units / scale",
+       "Millimetres · 1:1"
+      ],
+      [
+       "Pavilion footprint",
+       "6,000 × 4,000 mm"
+      ],
+      [
+       "Sheet / plot scale",
+       "A1 · 841 × 594 mm · 1:50"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "Approved presentation",
+     "AF018_M04_P02.pdf",
+     "picture as pdf",
+     "overlay:pdf12"
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "CAD preparation tips",
+     "File size, units, sheet size and references",
+     "help outline",
+     "overlay:tips"
+    ]
+   },
+   {
+    "type": "button",
+    "args": [
+     "Request CAD changes",
+     "cadChanges21"
+    ]
+   }
+  ],
+  "footer": [
+   "Approve CAD drawing",
+   "done21"
+  ]
+ },
+ "done21": {
+  "role": "Delivery record",
+  "title": "3D handoff complete",
+  "subtitle": "Afterlight pavilion · M04 / P02 / C01",
+  "back": "back",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     5,
+     "Client approved both files"
+    ]
+   },
+   {
+    "type": "notice",
+    "args": [
+     "Complete",
+     "Noor Haddad approved the presentation and the matching CAD drawing.",
+     "ok"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     2,
+     0,
+     "overlay:pdf12"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     true,
+     2,
+     1,
+     "overlay:plan21"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Team approval",
+       "Raya Saleh"
+      ],
+      [
+       "Branding handoff",
+       "Lina Mansour"
+      ],
+      [
+       "Client PDF",
+       "Approved · P02"
+      ],
+      [
+       "Client CAD",
+       "Approved · C01"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "milestones",
+    "args": [
+     5
+    ]
+   }
+  ],
+  "footer": [
+   "View completed task",
+   "status_done21"
+  ]
+ },
+ "plan21": {
+  "role": "Drawing viewer",
+  "title": "Pavilion plan",
+  "subtitle": "AF018_M04_P02_C01.dwg",
+  "back": "back",
+  "body": [
+   {
+    "type": "plan",
+    "args": []
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "File size",
+       "18.8 MB"
+      ],
+      [
+       "Format",
+       "AutoCAD drawing (.dwg)"
+      ],
+      [
+       "Revision",
+       "M04 / P02 / C01"
+      ],
+      [
+       "Model units / scale",
+       "Millimetres · 1:1"
+      ],
+      [
+       "Pavilion footprint",
+       "6,000 × 4,000 mm"
+      ],
+      [
+       "Sheet / plot scale",
+       "A1 · 841 × 594 mm · 1:50"
+      ]
+     ]
+    ]
+   }
+  ],
+  "footer": [
+   "Close drawing",
+   "close"
+  ]
+ },
+ "cadPick22": {
+  "role": "3D Designer",
+  "title": "Choose CAD file",
+  "subtitle": "Afterlight pavilion · M04 / P02 / C02",
+  "back": "back",
+  "body": [
+   {
+    "type": "notice",
+    "args": [
+     "Sample drawing picker",
+     "Check the filename, size and revision before attaching the drawing."
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     true,
+     2,
+     2,
+     "cadFile22"
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "CAD preparation tips",
+     "File size, units, sheet size and references",
+     "help outline",
+     "overlay:tips"
+    ]
+   }
+  ],
+  "footer": [
+   "Cancel",
+   "back"
+  ]
+ },
+ "cadFile22": {
+  "role": "3D Designer",
+  "title": "CAD drawing attached",
+  "subtitle": "Afterlight pavilion · M04 / P02 / C02",
+  "back": "back",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     4,
+     "Ready for client CAD review"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     true,
+     2,
+     2,
+     "overlay:plan22"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "File size",
+       "19.3 MB"
+      ],
+      [
+       "Format",
+       "AutoCAD drawing (.dwg)"
+      ],
+      [
+       "Revision",
+       "M04 / P02 / C02"
+      ],
+      [
+       "Model units / scale",
+       "Millimetres · 1:1"
+      ],
+      [
+       "Pavilion footprint",
+       "6,000 × 4,000 mm"
+      ],
+      [
+       "Sheet / plot scale",
+       "A1 · 841 × 594 mm · 1:50"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "Approved presentation",
+     "AF018_M04_P02.pdf",
+     "picture as pdf",
+     "overlay:pdf12"
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "CAD preparation tips",
+     "File size, units, sheet size and references",
+     "help outline",
+     "overlay:tips"
+    ]
+   }
+  ],
+  "footer": [
+   "Send CAD for client approval",
+   "cadWait22"
+  ]
+ },
+ "cadWait22": {
+  "role": "3D Designer",
+  "title": "Client CAD review",
+  "subtitle": "Afterlight pavilion · M04 / P02 / C02",
+  "back": "back",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     4,
+     "Client CAD review"
+    ]
+   },
+   {
+    "type": "notice",
+    "args": [
+     "Current reviewer",
+     "Noor Haddad has the CAD drawing for review."
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     true,
+     2,
+     2,
+     "overlay:plan22"
+    ]
+   },
+   {
+    "type": "milestones",
+    "args": [
+     4
+    ]
+   },
+   {
+    "type": "handoff",
+    "args": [
+     "Open client review inbox",
+     "inbox_cad22"
+    ]
+   }
+  ],
+  "footer": [
+   "View task status",
+   "status_cadWait22"
+  ]
+ },
+ "clientCad22": {
+  "role": "Client · Forma Studio",
+  "title": "Review CAD drawing",
+  "subtitle": "Afterlight pavilion · M04 / P02 / C02",
+  "back": "32:533",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     4,
+     "Client CAD decision"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     true,
+     2,
+     2,
+     "overlay:plan22"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "File size",
+       "19.3 MB"
+      ],
+      [
+       "Format",
+       "AutoCAD drawing (.dwg)"
+      ],
+      [
+       "Revision",
+       "M04 / P02 / C02"
+      ],
+      [
+       "Model units / scale",
+       "Millimetres · 1:1"
+      ],
+      [
+       "Pavilion footprint",
+       "6,000 × 4,000 mm"
+      ],
+      [
+       "Sheet / plot scale",
+       "A1 · 841 × 594 mm · 1:50"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "Approved presentation",
+     "AF018_M04_P02.pdf",
+     "picture as pdf",
+     "overlay:pdf12"
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "CAD preparation tips",
+     "File size, units, sheet size and references",
+     "help outline",
+     "overlay:tips"
+    ]
+   }
+  ],
+  "footer": [
+   "Approve CAD drawing",
+   "done22"
+  ]
+ },
+ "done22": {
+  "role": "Delivery record",
+  "title": "3D handoff complete",
+  "subtitle": "Afterlight pavilion · M04 / P02 / C02",
+  "back": "back",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     5,
+     "Client approved both files"
+    ]
+   },
+   {
+    "type": "notice",
+    "args": [
+     "Complete",
+     "Noor Haddad approved the presentation and the matching CAD drawing.",
+     "ok"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     2,
+     0,
+     "overlay:pdf12"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     true,
+     2,
+     2,
+     "overlay:plan22"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Team approval",
+       "Raya Saleh"
+      ],
+      [
+       "Branding handoff",
+       "Lina Mansour"
+      ],
+      [
+       "Client PDF",
+       "Approved · P02"
+      ],
+      [
+       "Client CAD",
+       "Approved · C02"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "milestones",
+    "args": [
+     5
+    ]
+   }
+  ],
+  "footer": [
+   "View completed task",
+   "status_done22"
+  ]
+ },
+ "plan22": {
+  "role": "Drawing viewer",
+  "title": "Pavilion plan",
+  "subtitle": "AF018_M04_P02_C02.dwg",
+  "back": "back",
+  "body": [
+   {
+    "type": "plan",
+    "args": []
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "File size",
+       "19.3 MB"
+      ],
+      [
+       "Format",
+       "AutoCAD drawing (.dwg)"
+      ],
+      [
+       "Revision",
+       "M04 / P02 / C02"
+      ],
+      [
+       "Model units / scale",
+       "Millimetres · 1:1"
+      ],
+      [
+       "Pavilion footprint",
+       "6,000 × 4,000 mm"
+      ],
+      [
+       "Sheet / plot scale",
+       "A1 · 841 × 594 mm · 1:50"
+      ]
+     ]
+    ]
+   }
+  ],
+  "footer": [
+   "Close drawing",
+   "close"
+  ]
+ },
+ "cadChanges21": {
+  "role": "3D Designer",
+  "title": "Revise CAD drawing",
+  "subtitle": "Afterlight pavilion · M04 / P02 / C01",
+  "back": "back",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     4,
+     "PDF approved · CAD changes requested"
+    ]
+   },
+   {
+    "type": "notice",
+    "args": [
+     "Feedback from Noor Haddad",
+     "Clarify the entrance opening on the dimensioned plan and resend the drawing as C02.",
+     "warn"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Approved PDF",
+       "AF018_M04_P02.pdf"
+      ],
+      [
+       "Drawing to replace",
+       "AF018_M04_P02_C01.dwg"
+      ],
+      [
+       "Next revision",
+       "C02"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "CAD preparation tips",
+     "File size, units, sheet size and references",
+     "help outline",
+     "overlay:tips"
+    ]
+   }
+  ],
+  "footer": [
+   "Choose revised CAD file",
+   "cadPick22"
+  ]
+ },
+ "teamChanges": {
+  "role": "3D Designer",
+  "title": "Revise the presentation",
+  "subtitle": "Afterlight pavilion · Feedback on P01",
+  "back": "back",
+  "body": [
+   {
+    "type": "notice",
+    "args": [
+     "Changes requested by Raya Saleh",
+     "Add the entry dimensions to the drawing brief.",
+     "warn"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Previous version",
+       "Presentation P01"
+      ],
+      [
+       "Next version",
+       "Presentation P02"
+      ],
+      [
+       "Next reviewer",
+       "Raya Saleh · 3D Lead"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "paragraph",
+    "args": [
+     "The revised PDF starts a new review cycle. The CAD drawing stays on hold."
+    ]
+   }
+  ],
+  "footer": [
+   "Choose revised PDF",
+   "pdfPick2"
+  ]
+ },
+ "brandChanges": {
+  "role": "3D Designer",
+  "title": "Revise the presentation",
+  "subtitle": "Afterlight pavilion · Feedback on P01",
+  "back": "back",
+  "body": [
+   {
+    "type": "notice",
+    "args": [
+     "Changes requested by Lina Mansour",
+     "Give the partner marks more clear space on the lower strip.",
+     "warn"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Previous version",
+       "Presentation P01"
+      ],
+      [
+       "Next version",
+       "Presentation P02"
+      ],
+      [
+       "Next reviewer",
+       "Raya Saleh · 3D Lead"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "paragraph",
+    "args": [
+     "The revised PDF starts a new review cycle. The CAD drawing stays on hold."
+    ]
+   }
+  ],
+  "footer": [
+   "Choose revised PDF",
+   "pdfPick2"
+  ]
+ },
+ "pdfChanges": {
+  "role": "3D Designer",
+  "title": "Revise the presentation",
+  "subtitle": "Afterlight pavilion · Feedback on P01",
+  "back": "back",
+  "body": [
+   {
+    "type": "notice",
+    "args": [
+     "Changes requested by Noor Haddad",
+     "Show the entrance branding more clearly before we approve the presentation.",
+     "warn"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Previous version",
+       "Presentation P01"
+      ],
+      [
+       "Next version",
+       "Presentation P02"
+      ],
+      [
+       "Next reviewer",
+       "Raya Saleh · 3D Lead"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "paragraph",
+    "args": [
+     "The revised PDF starts a new review cycle. The CAD drawing stays on hold."
+    ]
+   }
+  ],
+  "footer": [
+   "Choose revised PDF",
+   "pdfPick2"
+  ]
+ },
+ "status_teamWait1": {
+  "role": "3D Designer",
+  "title": "Pavilion design handoff",
+  "subtitle": "Afterlight pavilion · M04 / P01",
+  "back": "70:2",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     1,
+     "Team review requested"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     1,
+     0,
+     "overlay:pdf11"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Task owner",
+       "Rayan · 3D Designer"
+      ],
+      [
+       "Presentation",
+       "In review · P01"
+      ],
+      [
+       "CAD drawing",
+       "Not submitted"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "milestones",
+    "args": [
+     1
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "Project website",
+     "afterlight.example/pavilion · Sample reference",
+     "description",
+     "overlay:website"
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "CAD preparation tips",
+     "File size, units, sheet size and references",
+     "help outline",
+     "overlay:tips"
+    ]
+   }
+  ],
+  "footer": [
+   "Preview team review",
+   "teamReview1"
+  ]
+ },
+ "status_brandWait1": {
+  "role": "3D Designer",
+  "title": "Pavilion design handoff",
+  "subtitle": "Afterlight pavilion · M04 / P01",
+  "back": "70:2",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     2,
+     "Ready for branding"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     1,
+     0,
+     "overlay:pdf11"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Task owner",
+       "Rayan · 3D Designer"
+      ],
+      [
+       "Presentation",
+       "In review · P01"
+      ],
+      [
+       "CAD drawing",
+       "Not submitted"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "milestones",
+    "args": [
+     2
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "Project website",
+     "afterlight.example/pavilion · Sample reference",
+     "description",
+     "overlay:website"
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "CAD preparation tips",
+     "File size, units, sheet size and references",
+     "help outline",
+     "overlay:tips"
+    ]
+   }
+  ],
+  "footer": [
+   "Preview branding handoff",
+   "brandReview1"
+  ]
+ },
+ "status_pdfWait1": {
+  "role": "3D Designer",
+  "title": "Pavilion design handoff",
+  "subtitle": "Afterlight pavilion · M04 / P01",
+  "back": "70:2",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     3,
+     "Client PDF review"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     1,
+     0,
+     "overlay:pdf11"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Task owner",
+       "Rayan · 3D Designer"
+      ],
+      [
+       "Presentation",
+       "In review · P01"
+      ],
+      [
+       "CAD drawing",
+       "Not submitted"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "milestones",
+    "args": [
+     3
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "Project website",
+     "afterlight.example/pavilion · Sample reference",
+     "description",
+     "overlay:website"
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "CAD preparation tips",
+     "File size, units, sheet size and references",
+     "help outline",
+     "overlay:tips"
+    ]
+   }
+  ],
+  "footer": [
+   "Preview client PDF inbox",
+   "inbox_pdf1"
+  ]
+ },
+ "status_pdfOK1": {
+  "role": "3D Designer",
+  "title": "Pavilion design handoff",
+  "subtitle": "Afterlight pavilion · M04 / P01",
+  "back": "70:2",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     4,
+     "Prepare CAD drawing"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     1,
+     0,
+     "overlay:pdf11"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Task owner",
+       "Rayan · 3D Designer"
+      ],
+      [
+       "Presentation",
+       "Client approved"
+      ],
+      [
+       "CAD drawing",
+       "Not submitted"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "milestones",
+    "args": [
+     4
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "Project website",
+     "afterlight.example/pavilion · Sample reference",
+     "description",
+     "overlay:website"
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "CAD preparation tips",
+     "File size, units, sheet size and references",
+     "help outline",
+     "overlay:tips"
+    ]
+   }
+  ],
+  "footer": [
+   "Prepare CAD submission",
+   "cadPrep1"
+  ]
+ },
+ "inbox_pdf1": {
+  "role": "Client · Forma Studio",
+  "title": "3D design reviews",
+  "subtitle": "Afterlight pavilion · M04 / P01",
+  "back": "32:533",
+  "body": [
+   {
+    "type": "notice",
+    "args": [
+     "Presentation decision requested",
+     "Review the visual presentation first. The CAD drawing has its own approval."
+    ]
+   },
+   {
+    "type": "heading",
+    "args": [
+     "Awaiting your approval"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     1,
+     0,
+     "clientPdf1"
+    ]
+   },
+   {
+    "type": "notice",
+    "args": [
+     "CAD · Not submitted",
+     "The 3D designer will send the DWG after the presentation is approved."
+    ]
+   }
+  ],
+  "footer": [
+   "Review presentation",
+   "clientPdf1"
+  ]
+ },
+ "status_cadWait11": {
+  "role": "3D Designer",
+  "title": "Pavilion design handoff",
+  "subtitle": "Afterlight pavilion · M04 / P01 / C01",
+  "back": "70:2",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     4,
+     "Client CAD review"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     1,
+     0,
+     "overlay:pdf11"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     true,
+     1,
+     1,
+     "overlay:plan11"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Task owner",
+       "Rayan · 3D Designer"
+      ],
+      [
+       "Presentation",
+       "Client approved"
+      ],
+      [
+       "CAD drawing",
+       "With client"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "milestones",
+    "args": [
+     4
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "Project website",
+     "afterlight.example/pavilion · Sample reference",
+     "description",
+     "overlay:website"
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "CAD preparation tips",
+     "File size, units, sheet size and references",
+     "help outline",
+     "overlay:tips"
+    ]
+   }
+  ],
+  "footer": [
+   "Preview client CAD inbox",
+   "inbox_cad11"
+  ]
+ },
+ "status_done11": {
+  "role": "3D Designer",
+  "title": "Pavilion design handoff",
+  "subtitle": "Afterlight pavilion · M04 / P01 / C01",
+  "back": "70:2",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     5,
+     "Delivery complete"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     1,
+     0,
+     "overlay:pdf11"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     true,
+     1,
+     1,
+     "overlay:plan11"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Task owner",
+       "Rayan · 3D Designer"
+      ],
+      [
+       "Presentation",
+       "Client approved"
+      ],
+      [
+       "CAD drawing",
+       "Client approved"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "milestones",
+    "args": [
+     5
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "Project website",
+     "afterlight.example/pavilion · Sample reference",
+     "description",
+     "overlay:website"
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "CAD preparation tips",
+     "File size, units, sheet size and references",
+     "help outline",
+     "overlay:tips"
+    ]
+   }
+  ],
+  "footer": [
+   "View delivery record",
+   "done11"
+  ]
+ },
+ "inbox_cad11": {
+  "role": "Client · Forma Studio",
+  "title": "3D design reviews",
+  "subtitle": "Afterlight pavilion · M04 / P01 / C01",
+  "back": "32:533",
+  "body": [
+   {
+    "type": "notice",
+    "args": [
+     "CAD decision requested",
+     "The signed-off presentation is listed beside the drawing so you can check the same design revision."
+    ]
+   },
+   {
+    "type": "heading",
+    "args": [
+     "Approved presentation"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     1,
+     0,
+     "overlay:pdf11"
+    ]
+   },
+   {
+    "type": "heading",
+    "args": [
+     "CAD awaiting approval"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     true,
+     1,
+     1,
+     "clientCad11"
+    ]
+   }
+  ],
+  "footer": [
+   "Review CAD drawing",
+   "clientCad11"
+  ]
+ },
+ "status_cadWait12": {
+  "role": "3D Designer",
+  "title": "Pavilion design handoff",
+  "subtitle": "Afterlight pavilion · M04 / P01 / C02",
+  "back": "70:2",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     4,
+     "Client CAD review"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     1,
+     0,
+     "overlay:pdf11"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     true,
+     1,
+     2,
+     "overlay:plan12"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Task owner",
+       "Rayan · 3D Designer"
+      ],
+      [
+       "Presentation",
+       "Client approved"
+      ],
+      [
+       "CAD drawing",
+       "With client"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "milestones",
+    "args": [
+     4
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "Project website",
+     "afterlight.example/pavilion · Sample reference",
+     "description",
+     "overlay:website"
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "CAD preparation tips",
+     "File size, units, sheet size and references",
+     "help outline",
+     "overlay:tips"
+    ]
+   }
+  ],
+  "footer": [
+   "Preview client CAD inbox",
+   "inbox_cad12"
+  ]
+ },
+ "status_done12": {
+  "role": "3D Designer",
+  "title": "Pavilion design handoff",
+  "subtitle": "Afterlight pavilion · M04 / P01 / C02",
+  "back": "70:2",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     5,
+     "Delivery complete"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     1,
+     0,
+     "overlay:pdf11"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     true,
+     1,
+     2,
+     "overlay:plan12"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Task owner",
+       "Rayan · 3D Designer"
+      ],
+      [
+       "Presentation",
+       "Client approved"
+      ],
+      [
+       "CAD drawing",
+       "Client approved"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "milestones",
+    "args": [
+     5
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "Project website",
+     "afterlight.example/pavilion · Sample reference",
+     "description",
+     "overlay:website"
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "CAD preparation tips",
+     "File size, units, sheet size and references",
+     "help outline",
+     "overlay:tips"
+    ]
+   }
+  ],
+  "footer": [
+   "View delivery record",
+   "done12"
+  ]
+ },
+ "inbox_cad12": {
+  "role": "Client · Forma Studio",
+  "title": "3D design reviews",
+  "subtitle": "Afterlight pavilion · M04 / P01 / C02",
+  "back": "32:533",
+  "body": [
+   {
+    "type": "notice",
+    "args": [
+     "CAD decision requested",
+     "The signed-off presentation is listed beside the drawing so you can check the same design revision."
+    ]
+   },
+   {
+    "type": "heading",
+    "args": [
+     "Approved presentation"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     1,
+     0,
+     "overlay:pdf11"
+    ]
+   },
+   {
+    "type": "heading",
+    "args": [
+     "CAD awaiting approval"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     true,
+     1,
+     2,
+     "clientCad12"
+    ]
+   }
+  ],
+  "footer": [
+   "Review CAD drawing",
+   "clientCad12"
+  ]
+ },
+ "status_teamWait2": {
+  "role": "3D Designer",
+  "title": "Pavilion design handoff",
+  "subtitle": "Afterlight pavilion · M04 / P02",
+  "back": "70:2",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     1,
+     "Team review requested"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     2,
+     0,
+     "overlay:pdf12"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Task owner",
+       "Rayan · 3D Designer"
+      ],
+      [
+       "Presentation",
+       "In review · P02"
+      ],
+      [
+       "CAD drawing",
+       "Not submitted"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "milestones",
+    "args": [
+     1
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "Project website",
+     "afterlight.example/pavilion · Sample reference",
+     "description",
+     "overlay:website"
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "CAD preparation tips",
+     "File size, units, sheet size and references",
+     "help outline",
+     "overlay:tips"
+    ]
+   }
+  ],
+  "footer": [
+   "Preview team review",
+   "teamReview2"
+  ]
+ },
+ "status_brandWait2": {
+  "role": "3D Designer",
+  "title": "Pavilion design handoff",
+  "subtitle": "Afterlight pavilion · M04 / P02",
+  "back": "70:2",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     2,
+     "Ready for branding"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     2,
+     0,
+     "overlay:pdf12"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Task owner",
+       "Rayan · 3D Designer"
+      ],
+      [
+       "Presentation",
+       "In review · P02"
+      ],
+      [
+       "CAD drawing",
+       "Not submitted"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "milestones",
+    "args": [
+     2
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "Project website",
+     "afterlight.example/pavilion · Sample reference",
+     "description",
+     "overlay:website"
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "CAD preparation tips",
+     "File size, units, sheet size and references",
+     "help outline",
+     "overlay:tips"
+    ]
+   }
+  ],
+  "footer": [
+   "Preview branding handoff",
+   "brandReview2"
+  ]
+ },
+ "status_pdfWait2": {
+  "role": "3D Designer",
+  "title": "Pavilion design handoff",
+  "subtitle": "Afterlight pavilion · M04 / P02",
+  "back": "70:2",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     3,
+     "Client PDF review"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     2,
+     0,
+     "overlay:pdf12"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Task owner",
+       "Rayan · 3D Designer"
+      ],
+      [
+       "Presentation",
+       "In review · P02"
+      ],
+      [
+       "CAD drawing",
+       "Not submitted"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "milestones",
+    "args": [
+     3
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "Project website",
+     "afterlight.example/pavilion · Sample reference",
+     "description",
+     "overlay:website"
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "CAD preparation tips",
+     "File size, units, sheet size and references",
+     "help outline",
+     "overlay:tips"
+    ]
+   }
+  ],
+  "footer": [
+   "Preview client PDF inbox",
+   "inbox_pdf2"
+  ]
+ },
+ "status_pdfOK2": {
+  "role": "3D Designer",
+  "title": "Pavilion design handoff",
+  "subtitle": "Afterlight pavilion · M04 / P02",
+  "back": "70:2",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     4,
+     "Prepare CAD drawing"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     2,
+     0,
+     "overlay:pdf12"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Task owner",
+       "Rayan · 3D Designer"
+      ],
+      [
+       "Presentation",
+       "Client approved"
+      ],
+      [
+       "CAD drawing",
+       "Not submitted"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "milestones",
+    "args": [
+     4
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "Project website",
+     "afterlight.example/pavilion · Sample reference",
+     "description",
+     "overlay:website"
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "CAD preparation tips",
+     "File size, units, sheet size and references",
+     "help outline",
+     "overlay:tips"
+    ]
+   }
+  ],
+  "footer": [
+   "Prepare CAD submission",
+   "cadPrep2"
+  ]
+ },
+ "inbox_pdf2": {
+  "role": "Client · Forma Studio",
+  "title": "3D design reviews",
+  "subtitle": "Afterlight pavilion · M04 / P02",
+  "back": "32:533",
+  "body": [
+   {
+    "type": "notice",
+    "args": [
+     "Presentation decision requested",
+     "Review the visual presentation first. The CAD drawing has its own approval."
+    ]
+   },
+   {
+    "type": "heading",
+    "args": [
+     "Awaiting your approval"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     2,
+     0,
+     "clientPdf2"
+    ]
+   },
+   {
+    "type": "notice",
+    "args": [
+     "CAD · Not submitted",
+     "The 3D designer will send the DWG after the presentation is approved."
+    ]
+   }
+  ],
+  "footer": [
+   "Review presentation",
+   "clientPdf2"
+  ]
+ },
+ "status_cadWait21": {
+  "role": "3D Designer",
+  "title": "Pavilion design handoff",
+  "subtitle": "Afterlight pavilion · M04 / P02 / C01",
+  "back": "70:2",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     4,
+     "Client CAD review"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     2,
+     0,
+     "overlay:pdf12"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     true,
+     2,
+     1,
+     "overlay:plan21"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Task owner",
+       "Rayan · 3D Designer"
+      ],
+      [
+       "Presentation",
+       "Client approved"
+      ],
+      [
+       "CAD drawing",
+       "With client"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "milestones",
+    "args": [
+     4
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "Project website",
+     "afterlight.example/pavilion · Sample reference",
+     "description",
+     "overlay:website"
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "CAD preparation tips",
+     "File size, units, sheet size and references",
+     "help outline",
+     "overlay:tips"
+    ]
+   }
+  ],
+  "footer": [
+   "Preview client CAD inbox",
+   "inbox_cad21"
+  ]
+ },
+ "status_done21": {
+  "role": "3D Designer",
+  "title": "Pavilion design handoff",
+  "subtitle": "Afterlight pavilion · M04 / P02 / C01",
+  "back": "70:2",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     5,
+     "Delivery complete"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     2,
+     0,
+     "overlay:pdf12"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     true,
+     2,
+     1,
+     "overlay:plan21"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Task owner",
+       "Rayan · 3D Designer"
+      ],
+      [
+       "Presentation",
+       "Client approved"
+      ],
+      [
+       "CAD drawing",
+       "Client approved"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "milestones",
+    "args": [
+     5
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "Project website",
+     "afterlight.example/pavilion · Sample reference",
+     "description",
+     "overlay:website"
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "CAD preparation tips",
+     "File size, units, sheet size and references",
+     "help outline",
+     "overlay:tips"
+    ]
+   }
+  ],
+  "footer": [
+   "View delivery record",
+   "done21"
+  ]
+ },
+ "inbox_cad21": {
+  "role": "Client · Forma Studio",
+  "title": "3D design reviews",
+  "subtitle": "Afterlight pavilion · M04 / P02 / C01",
+  "back": "32:533",
+  "body": [
+   {
+    "type": "notice",
+    "args": [
+     "CAD decision requested",
+     "The signed-off presentation is listed beside the drawing so you can check the same design revision."
+    ]
+   },
+   {
+    "type": "heading",
+    "args": [
+     "Approved presentation"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     2,
+     0,
+     "overlay:pdf12"
+    ]
+   },
+   {
+    "type": "heading",
+    "args": [
+     "CAD awaiting approval"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     true,
+     2,
+     1,
+     "clientCad21"
+    ]
+   }
+  ],
+  "footer": [
+   "Review CAD drawing",
+   "clientCad21"
+  ]
+ },
+ "status_cadWait22": {
+  "role": "3D Designer",
+  "title": "Pavilion design handoff",
+  "subtitle": "Afterlight pavilion · M04 / P02 / C02",
+  "back": "70:2",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     4,
+     "Client CAD review"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     2,
+     0,
+     "overlay:pdf12"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     true,
+     2,
+     2,
+     "overlay:plan22"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Task owner",
+       "Rayan · 3D Designer"
+      ],
+      [
+       "Presentation",
+       "Client approved"
+      ],
+      [
+       "CAD drawing",
+       "With client"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "milestones",
+    "args": [
+     4
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "Project website",
+     "afterlight.example/pavilion · Sample reference",
+     "description",
+     "overlay:website"
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "CAD preparation tips",
+     "File size, units, sheet size and references",
+     "help outline",
+     "overlay:tips"
+    ]
+   }
+  ],
+  "footer": [
+   "Preview client CAD inbox",
+   "inbox_cad22"
+  ]
+ },
+ "status_done22": {
+  "role": "3D Designer",
+  "title": "Pavilion design handoff",
+  "subtitle": "Afterlight pavilion · M04 / P02 / C02",
+  "back": "70:2",
+  "body": [
+   {
+    "type": "progress",
+    "args": [
+     5,
+     "Delivery complete"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     2,
+     0,
+     "overlay:pdf12"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     true,
+     2,
+     2,
+     "overlay:plan22"
+    ]
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Task owner",
+       "Rayan · 3D Designer"
+      ],
+      [
+       "Presentation",
+       "Client approved"
+      ],
+      [
+       "CAD drawing",
+       "Client approved"
+      ]
+     ]
+    ]
+   },
+   {
+    "type": "milestones",
+    "args": [
+     5
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "Project website",
+     "afterlight.example/pavilion · Sample reference",
+     "description",
+     "overlay:website"
+    ]
+   },
+   {
+    "type": "link",
+    "args": [
+     "CAD preparation tips",
+     "File size, units, sheet size and references",
+     "help outline",
+     "overlay:tips"
+    ]
+   }
+  ],
+  "footer": [
+   "View delivery record",
+   "done22"
+  ]
+ },
+ "inbox_cad22": {
+  "role": "Client · Forma Studio",
+  "title": "3D design reviews",
+  "subtitle": "Afterlight pavilion · M04 / P02 / C02",
+  "back": "32:533",
+  "body": [
+   {
+    "type": "notice",
+    "args": [
+     "CAD decision requested",
+     "The signed-off presentation is listed beside the drawing so you can check the same design revision."
+    ]
+   },
+   {
+    "type": "heading",
+    "args": [
+     "Approved presentation"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     false,
+     2,
+     0,
+     "overlay:pdf12"
+    ]
+   },
+   {
+    "type": "heading",
+    "args": [
+     "CAD awaiting approval"
+    ]
+   },
+   {
+    "type": "file",
+    "args": [
+     true,
+     2,
+     2,
+     "clientCad22"
+    ]
+   }
+  ],
+  "footer": [
+   "Review CAD drawing",
+   "clientCad22"
+  ]
+ },
+ "model": {
+  "role": "3D studio",
+  "title": "Approved source model",
+  "subtitle": "Afterlight pavilion · M04",
+  "back": "back",
+  "body": [
+   {
+    "type": "render",
+    "args": []
+   },
+   {
+    "type": "details",
+    "args": [
+     [
+      [
+       "Source file",
+       "Pavilion_v04.glb"
+      ],
+      [
+       "File size",
+       "24 MB"
+      ],
+      [
+       "Camera views",
+       "Three"
+      ],
+      [
+       "Status",
+       "Approved"
+      ]
+     ]
+    ]
+   }
+  ],
+  "footer": [
+   "Back to task",
+   "back"
+  ]
+ }
+}
