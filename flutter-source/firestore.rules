@@ -1,0 +1,164 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function signed(){return request.auth != null && request.auth.token.get('rainlightVerified',false)==true && request.auth.token.firebase.sign_in_provider=='custom';}
+  function uid(){return request.auth.uid;}
+  match /accounts/{user} {
+   allow get: if signed() && uid()==user && (!('outsideGrant' in resource.data) ||
+     (resource.data.outsideGrant==request.auth.token.get('outsideGrant','') && request.time < get(/databases/$(database)/documents/organizations/$(resource.data.org)/members/$(user)).data.expiresAt));
+   match /private/avatar { allow get: if signed() && uid()==user && !('outsideGrant' in request.auth.token); }
+  }
+  match /organizations/{org} {
+   function member(){return get(/databases/$(database)/documents/organizations/$(org)/members/$(uid())).data;}
+   function active(){return signed() && member().active==true && (member().role!='outsideEmployee' || (member().outsideGrant==request.auth.token.get('outsideGrant','') && request.time<member().expiresAt));}
+   function role(){return member().role;}
+   function admin(){return role() in ['admin','superAdmin'];}
+   function manager(){return admin() || role()=='manager';}
+   function lead(){return manager() || role()=='teamLeader';}
+   function meetingReviewer(){return role() in ['manager','teamLeader','hr'];}
+   function meetingVisible(d){return (role()=='client' && uid()==d.owner) ||
+     (meetingReviewer() && (role()=='hr' || uid() in d.readers));}
+   function clientKind(k){return k in ['project','event','artwork','milestone','file','message','notification'];}
+   function finance(k){return k in ['expense','invoice','purchase','supplier'];}
+   function visibleOther(d){return admin() || (uid() in d.readers && (role()!='outsideEmployee' || d.kind in ['task','event']) && !finance(d.kind) && (role()!='client' || (clientKind(d.kind) && (d.kind!='artwork' || d.status in ['clientReview','approved','revisionRequested']))));}
+   function visible(d){return active() && (d.kind=='clientContact' ? manager() : d.kind=='meetingRequest' ? meetingVisible(d) : d.kind=='leave' ? (manager() || (uid()==d.owner && !(role() in ['client','outsideEmployee']))) : visibleOther(d));}
+   match /members/{user}{
+    allow get: if signed() && active() && (uid()==user || !(role() in ['client','outsideEmployee']));
+    allow list: if active() && !(role() in ['client','outsideEmployee']);
+    allow update: if active() && role()!='outsideEmployee' && uid()==user && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name']) && request.resource.data.name is string && request.resource.data.name.size()>0 && request.resource.data.name.size()<=80;
+   }
+   match /members/{client}/clientEventReviews/{project} {
+    function canReview(){
+     let data=get(/databases/$(database)/documents/organizations/$(org)/records/$(project)).data;
+     return active() && data.kind=='project' && visible(data);
+    }
+    allow get: if canReview() && (uid()==client || manager());
+    allow list: if active() && role()=='client' && uid()==client;
+    function presentationSent(){let p=get(/databases/$(database)/documents/organizations/$(org)/records/$(project)).data;return p.fields.get('workflowVersion',0)==0 || 'workflow_presentation' in p.fields;}
+    allow create: if canReview() && presentationSent() && role()=='client' && uid()==client &&
+      request.resource.data.keys().hasOnly(['approvedAt']) &&
+      request.resource.data.approvedAt is string && request.resource.data.approvedAt.size()<=32;
+    allow update: if canReview() && role()=='client' && uid()==client &&
+      !('rating' in resource.data) &&
+      request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rating','comment']) &&
+      request.resource.data.rating is int && request.resource.data.rating>=1 &&
+      request.resource.data.rating<=5 &&
+      request.resource.data.get('comment','') is string &&
+      request.resource.data.get('comment','').size()<=1000;
+   }
+   match /records/{id}{
+    function initial(k){return {'project':'planning','task':'assigned','event':'scheduled','meetingRequest':'pending','artwork':'draft','printJob':'queued','milestone':'scheduled','checklist':'open','file':'published','message':'published','announcement':'published','attendance':'checkedIn','leave':'pending','report':'submitted','contact':'active','clientContact':'active','department':'active','expense':'pending','invoice':'draft','equipment':'available','supplier':'active','purchase':'pending'}[k];}
+    function creator(k){return (k=='meetingRequest' && role()=='client') || k in ['message'] || (role()!='client' && ((k=='leave' && !manager()) || k in ['report','attendance','file','artwork'] || (manager() && k in ['project','event','announcement','clientContact']) || (admin() && (finance(k)||k in ['contact','department'])) || (lead() && k in ['task','printJob','milestone','checklist','equipment'])));}
+    function audience(d){
+     return d.kind=='leave' ? (d.projectId=='' && d.assignees.size()==0 && d.readers.hasOnly([uid()]) && d.fields.get('applicantPortrait','') is string && d.fields.get('applicantPortrait','').size()<=50000) : d.projectId=='' ? (role()!='client' && (lead() || d.readers.hasOnly([uid()]))) :
+       (d.kind!='project' && d.projectId is string && projectAudience(d));
+    }
+    function validClientContact(d){
+     let f=d.fields;
+     return d.projectId=='' && d.assignees.size()==0 && d.readers.hasOnly([uid()]) &&
+       f.keys().hasOnly(['company','email','phone']) &&
+       f.get('company','') is string && f.get('company','').size()<=160 &&
+       f.get('email','') is string && f.get('email','').size()<=254 &&
+       f.get('phone','') is string && f.get('phone','').size()<=40;
+    }
+    function validProjectClient(d){
+     let contact=get(/databases/$(database)/documents/organizations/$(org)/records/$(d.fields.clientContactId)).data;
+     return d.kind=='project' && contact.kind=='clientContact' && visible(contact) && d.fields.client==contact.title;
+    }
+    function productionSource(d){
+     let source=get(/databases/$(database)/documents/organizations/$(org)/records/$(d.fields.sourceArtworkId)).data;
+     return source.kind=='artwork' && source.status=='approved' && source.projectId==d.projectId && visible(source);
+    }
+    function projectAudience(d){let p=get(/databases/$(database)/documents/organizations/$(org)/records/$(d.projectId)).data;return p.kind=='project' && visible(p) && d.readers.hasOnly(p.readers.concat([uid()]));}
+    function regularTransition(k,a,b){return (k=='project' && ((a=='planning' && b=='active')||(a=='active' && b=='completed'))) ||
+     (k=='task' && ((a=='assigned' && b=='active')||(a=='active' && b=='review')||(a=='review' && b=='completed'))) ||
+     (k=='event' && ((a=='scheduled' && b=='active')||(a=='active' && b=='completed'))) ||
+     (k=='printJob' && ((a=='queued' && b=='active')||(a=='active' && b=='delivered'))) ||
+     (k=='milestone' && a=='scheduled' && b=='completed') || (k=='checklist' && a=='open' && b=='verified') ||
+     (k=='invoice' && ((a=='draft' && b=='issued')||(a=='issued' && b=='paid'))) ||
+     (k=='equipment' && ((a=='available' && b=='issued')||(a=='issued' && b=='returned'))) ||
+     (k=='purchase' && ((a=='pending' && b=='approved')||(a=='approved' && b=='ordered')||(a=='ordered' && b=='delivered')));}
+    function transition(d,b){let k=d.kind;let a=d.status;return
+     (k=='artwork' && ((a=='clientReview' && role()=='client' && b in ['approved','revisionRequested'])||(a=='internalReview' && manager() && b in ['clientReview','revisionRequested'])||(a in ['draft','revisionRequested'] && role()!='client' && (lead()||uid()==d.owner) && b=='internalReview'))) ||
+     (k in ['leave','expense'] && a=='pending' && manager() && uid()!=d.owner && b in ['approved','rejected']) ||
+     (k=='attendance' && uid()==d.owner && a=='checkedIn' && b=='checkedOut') ||
+     (k=='notification' && uid()==d.owner && a=='unread' && b=='read') ||
+     (role()!='client' && (lead()||uid()==d.owner||uid() in d.assignees) && regularTransition(k,a,b));}
+    function validHistory(d,n){let prior=d.fields.get('history',[]);let h=n.fields.history;let last=h[h.size()-1];
+     return h.size()==prior.size()+1 && h==prior.concat([last]) && last.by==uid() && last.state==n.status && last.reason is string && last.reason.size()<=2000 && last.at is string;}
+    function stageWrite(d,n,key) {
+     let info=n.fields.get(key,{});
+     return n.status==d.status && !(key in d.fields) &&
+       n.fields.diff(d.fields).affectedKeys().hasOnly([key]) &&
+       info.keys().hasOnly(['by','at']) && info.by==uid() &&
+       info.at is string && info.at.size()<=32;
+    }
+    function stageErase(d,n,key,companion) {
+     return n.status==d.status && key in d.fields && !(key in n.fields) &&
+       !(companion in n.fields) && n.fields.diff(d.fields).affectedKeys().hasOnly([key,companion]);
+    }
+    function projectWorkflow(d,n,id) {
+     let assigned=uid() in d.assignees;
+     let assignedLead=assigned && role()=='teamLeader';
+     let reviewer=manager() || assignedLead;
+     let graphic=assigned && role()=='graphicDesigner';
+     let modeler=assigned && role()=='designer3d';
+     return
+       (reviewer && (stageWrite(d,n,'workflow_planning') ||
+         stageWrite(d,n,'workflow_brandingAccepted') || stageWrite(d,n,'workflow_structureAccepted') ||
+         ('workflow_brandingAccepted' in d.fields && 'workflow_structureAccepted' in d.fields &&
+          stageWrite(d,n,'workflow_presentation')) ||
+         stageErase(d,n,'workflow_planning','workflow_planning') ||
+         stageErase(d,n,'workflow_presentation','workflow_presentation') ||
+         stageErase(d,n,'workflow_brandingAccepted','workflow_brandingDone') ||
+         stageErase(d,n,'workflow_structureAccepted','workflow_structureDone'))) ||
+       (graphic && !('workflow_brandingAccepted' in d.fields) && stageWrite(d,n,'workflow_brandingDone')) ||
+       (modeler && !('workflow_structureAccepted' in d.fields) && stageWrite(d,n,'workflow_structureDone')) ||
+       ((reviewer || graphic) && !('workflow_brandingAccepted' in d.fields) &&
+         stageErase(d,n,'workflow_brandingDone','workflow_brandingDone')) ||
+       ((reviewer || modeler) && !('workflow_structureAccepted' in d.fields) &&
+         stageErase(d,n,'workflow_structureDone','workflow_structureDone')) ||
+       ((assignedLead || role()=='superAdmin') && !('workflow_clientApproval' in d.fields) &&
+         (d.fields.get('workflowVersion',0)==0 || 'workflow_presentation' in d.fields) &&
+         stageWrite(d,n,'workflow_clientApprovalRecorded')) ||
+       ((assignedLead || graphic || modeler) &&
+         ('workflow_clientApproval' in d.fields || 'workflow_clientApprovalRecorded' in d.fields) &&
+         stageWrite(d,n,'workflow_production')) ||
+       (role()=='client' && stageWrite(d,n,'workflow_clientApproval') &&
+         existsAfter(/databases/$(database)/documents/organizations/$(org)/members/$(uid())/clientEventReviews/$(id)) &&
+         !exists(/databases/$(database)/documents/organizations/$(org)/members/$(uid())/clientEventReviews/$(id)) &&
+         (d.fields.get('workflowVersion',0)==0 || 'workflow_presentation' in d.fields));
+    }
+    function futureSlot(ms){return ms is int && timestamp.value(ms)>request.time;}
+    function validMeetingRequest(d){
+     let p=get(/databases/$(database)/documents/organizations/$(org)/records/$(d.projectId)).data;
+     return d.projectId!='' && p.kind=='project' && visible(p) &&
+       d.assignees.size()==0 && d.readers.hasAll(p.readers) &&
+       d.fields.keys().hasOnly(['requestedAt','notes']) &&
+       futureSlot(d.fields.requestedAt) && d.fields.get('notes','') is string &&
+       d.fields.get('notes','').size()<=1000;
+    }
+    function meetingTransition(d,n){
+     let fields=n.fields;
+     let changes=fields.diff(d.fields).affectedKeys();
+     return validHistory(d,n) && (
+       (d.status=='pending' && meetingReviewer() &&
+        fields.reviewNote is string && fields.reviewNote.size()<=1000 &&
+        ((n.status=='approved' && changes.hasOnly(['history','reviewNote','confirmedAt']) &&
+          fields.confirmedAt==d.fields.requestedAt && futureSlot(fields.confirmedAt)) ||
+         (n.status=='changeProposed' && changes.hasOnly(['history','reviewNote','proposedAt']) &&
+          fields.reviewNote.size()>0 && fields.proposedAt!=d.fields.requestedAt && futureSlot(fields.proposedAt)) ||
+         (n.status=='rejected' && changes.hasOnly(['history','reviewNote']) && fields.reviewNote.size()>0))) ||
+       (d.status=='changeProposed' && role()=='client' && d.owner==uid() &&
+        n.status=='approved' && changes.hasOnly(['history','confirmedAt']) &&
+        fields.confirmedAt==d.fields.proposedAt && futureSlot(fields.confirmedAt)));
+    }
+    allow read: if visible(resource.data);
+    allow create: if active() && role()!='outsideEmployee' && creator(request.resource.data.kind) && validCreate(request.resource.data);
+    function validCreate(d){return d.keys().hasOnly(['kind','owner','fields','projectId','readers','assignees','created','updated','revision','title','status']) && d.revision==1 && d.owner==uid() && d.title is string && d.title.size()>0 && d.title.size()<=160 && d.fields is map && !d.fields.keys().hasAny(['workflow_planning','workflow_brandingDone','workflow_brandingAccepted','workflow_structureDone','workflow_structureAccepted','workflow_presentation','workflow_clientApproval','workflow_clientApprovalRecorded','workflow_production']) && !('history' in d.fields) && d.readers is list && d.assignees is list && d.readers.hasAll(d.assignees) && uid() in d.readers && d.status==initial(d.kind) && audience(d) && (d.kind!='meetingRequest' || validMeetingRequest(d)) && (d.kind!='clientContact' || validClientContact(d)) && (!('clientContactId' in d.fields) || (d.fields.clientContactId is string && validProjectClient(d))) && (!('sourceArtworkId' in d.fields) || (d.kind in ['file','printJob'] && d.fields.sourceArtworkId is string && productionSource(d))) && (d.kind!='attendance' || id.matches('shift-'+uid()+'-[0-9]{4}-[0-9]{2}-[0-9]{2}'));}
+    allow update: if visible(resource.data) && role()!='outsideEmployee' && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['revision','fields','updated','status']) && request.resource.data.revision==resource.data.revision+1 && (resource.data.kind=='meetingRequest' ? meetingTransition(resource.data,request.resource.data) : ((resource.data.kind=='project' && projectWorkflow(resource.data,request.resource.data,id)) || (request.resource.data.fields.diff(resource.data.fields).affectedKeys().hasOnly(['history']) && transition(resource.data,request.resource.data.status) && validHistory(resource.data,request.resource.data))));
+   }
+  }
+ }
+}
+
