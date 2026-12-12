@@ -515,6 +515,16 @@ class AppController extends GetxController {
 
   Future<void> advance(Entry e, String target, String note) =>
       store!.advance(me.value!, e, target, note);
+  Future<void> updatePrintDimensions(
+    Entry entry,
+    double widthCm,
+    double heightCm,
+  ) => store!.updatePrintJob(me.value!, entry, {
+    'width': widthCm,
+    'height': heightCm,
+  });
+  Future<void> updatePrintCheck(Entry entry, String field, bool checked) =>
+      store!.updatePrintJob(me.value!, entry, {field: checked});
   Future<void> respondToMeeting(
     Entry entry,
     String state,

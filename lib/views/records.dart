@@ -20,6 +20,8 @@ part 'project_sections.dart';
 part 'project_workflow.dart';
 part 'print_production_details.dart';
 part 'project_client_sheet.dart';
+part 'leave_review.dart';
+part 'admin_records.dart';
 
 void openRecord(Entry e) => Get.to(
   () => e.kind == Kind.meetingRequest
@@ -28,6 +30,19 @@ void openRecord(Entry e) => Get.to(
       ? _ProjectOverview(e.id)
       : e.kind == Kind.printJob
       ? _PrintProductionDetails(e.id)
+      : app.me.value?.role == Role.admin &&
+            e.kind == Kind.artwork &&
+            e.status == 'internalReview'
+      ? _AdminArtworkReview(e.id)
+      : app.me.value?.role == Role.admin &&
+            (e.kind == Kind.task || e.kind == Kind.event) &&
+            app.of(Kind.project).any((project) => project.id == e.projectId)
+      ? _ProjectEntryPage(
+          app
+              .of(Kind.project)
+              .firstWhere((project) => project.id == e.projectId),
+          e.id,
+        )
       : DetailView(e.id),
   preventDuplicates: false,
 );
@@ -38,8 +53,21 @@ void openList(
 }) => Get.to(
   () => k == Kind.meetingRequest
       ? const MeetingQueueView()
+      : k == Kind.printJob
+      ? _PrintingJobs(projectId: project)
+      : k == Kind.leave && project == null && app.me.value?.role == Role.admin
+      ? const _AdminLeaveQueue()
       : k == Kind.project && project == null
       ? _ProjectsView(initialBucket: initialProjectBucket)
+      : app.me.value?.role == Role.admin &&
+            const {
+              Kind.announcement,
+              Kind.task,
+              Kind.event,
+              Kind.artwork,
+              Kind.checklist,
+            }.contains(k)
+      ? _AdminRecords(kind: k, projectId: project)
       : RecordsView(kind: k, project: project),
   preventDuplicates: false,
 );
@@ -545,6 +573,8 @@ class _RecordsState extends State<RecordsView>
               child: Text(
                 isNotifications && query.isEmpty && state.isEmpty
                     ? tr2('No notifications yet.', 'لا توجد إشعارات بعد.')
+                    : k == Kind.leave && query.isEmpty && state.isEmpty
+                    ? tr2('No leave requests yet.', 'لا توجد طلبات إجازة بعد.')
                     : tr2('No matching records.', 'لا توجد سجلات مطابقة.'),
               ),
             ),
@@ -668,6 +698,44 @@ class _EntryFormState extends State<EntryForm> {
   String? projectManagerId;
   final recentClientContacts = <String, Entry>{};
   String printArtworkId = '';
+
+  List<FieldSpec> get formFields {
+    if (app.me.value?.role == Role.admin) {
+      if (widget.kind == Kind.announcement) {
+        return const [
+          FieldSpec('audience', Label('Audience', 'الجمهور')),
+          FieldSpec('priority', Label('Priority', 'الأولوية')),
+          FieldSpec(
+            'notes',
+            Label('Message', 'الرسالة'),
+            InputType.multiline,
+            true,
+          ),
+        ];
+      }
+      if (widget.kind == Kind.task) {
+        return const [
+          FieldSpec('department', Label('Department', 'القسم')),
+          start,
+          due,
+          FieldSpec('time', Label('Due time', 'وقت التسليم'), InputType.time),
+          FieldSpec('priority', Label('Priority', 'الأولوية')),
+          FieldSpec(
+            'estimate',
+            Label('Estimate (hours)', 'المدة المقدرة (ساعات)'),
+            InputType.number,
+          ),
+          FieldSpec(
+            'notes',
+            Label('Description', 'الوصف'),
+            InputType.multiline,
+          ),
+        ];
+      }
+    }
+    return modules[widget.kind]!.fields;
+  }
+
   @override
   void initState() {
     super.initState();
@@ -680,7 +748,7 @@ class _EntryFormState extends State<EntryForm> {
     if (widget.kind == Kind.leave) {
       title.text = tr2('Leave application', 'طلب إجازة');
     }
-    for (final f in modules[widget.kind]!.fields) {
+    for (final f in formFields) {
       values[f.key] = TextEditingController(
         text: switch (f.key) {
           'version' => '1',
@@ -1377,8 +1445,15 @@ class _EntryFormState extends State<EntryForm> {
         ),
       );
     }
+    final adminAnnouncement =
+        me.role == Role.admin && widget.kind == Kind.announcement;
+    final adminTask = me.role == Role.admin && widget.kind == Kind.task;
     return PageFrame(
-      widget.kind == Kind.leave
+      adminAnnouncement
+          ? tr2('New announcement', 'إعلان جديد')
+          : adminTask
+          ? tr2('Assign task', 'إسناد مهمة')
+          : widget.kind == Kind.leave
           ? tr2('Apply for leave', 'طلب إجازة')
           : '${tr2("New", "إنشاء")} · ${label(module.label)}',
       Form(
@@ -1386,13 +1461,29 @@ class _EntryFormState extends State<EntryForm> {
         child: ListView(
           padding: const EdgeInsets.all(20),
           children: [
+            if (adminAnnouncement || adminTask) ...[
+              Text(
+                adminAnnouncement
+                    ? tr2(
+                        'Choose the audience for this update.',
+                        'اختر جمهور هذا التحديث.',
+                      )
+                    : tr2(
+                        'Set the owner, due date and delivery requirements.',
+                        'حدد المسؤول والموعد النهائي ومتطلبات التسليم.',
+                      ),
+              ),
+              const SizedBox(height: 14),
+            ],
             if (widget.kind != Kind.leave)
               TextFormField(
                 controller: title,
                 maxLength: 160,
                 decoration: rainlightFieldDecoration(
                   c,
-                  tr2('Title', 'العنوان'),
+                  adminTask
+                      ? tr2('Task title', 'عنوان المهمة')
+                      : tr2('Title', 'العنوان'),
                   Icons.title,
                 ),
                 validator: (v) => (v ?? '').trim().isEmpty
@@ -1461,7 +1552,7 @@ class _EntryFormState extends State<EntryForm> {
                       : (value) => setState(() => printArtworkId = value ?? ''),
                 ),
               ),
-            for (final f in module.fields)
+            for (final f in formFields)
               Padding(
                 padding: const EdgeInsets.only(top: 12),
                 child: TextFormField(
@@ -1593,6 +1684,10 @@ class _EntryFormState extends State<EntryForm> {
                     ? tr2('Saving…', 'جارٍ الحفظ…')
                     : widget.kind == Kind.leave
                     ? tr2('Submit application', 'إرسال الطلب')
+                    : adminAnnouncement
+                    ? tr2('Publish announcement', 'نشر الإعلان')
+                    : adminTask
+                    ? tr2('Assign task', 'إسناد المهمة')
                     : tr2('Save', 'حفظ'),
               ),
             ),
@@ -1646,12 +1741,28 @@ class _DetailState extends State<DetailView> {
     if (e == null || m == null) {
       return PageFrame(tr2('Record', 'السجل'), const SizedBox());
     }
+    if (e.kind == Kind.leave && m.role == Role.admin) {
+      return _LeaveReview(
+        entry: e,
+        busy: busy,
+        onDecision: (status, comment) async {
+          var saved = false;
+          await act(() async {
+            await app.advance(e, status, comment);
+            saved = true;
+          });
+          return saved;
+        },
+      );
+    }
     final project = e.kind == Kind.project
         ? e
         : app.records.firstWhereOrNull((r) => r.id == e.projectId);
     final replies = app.records.where((r) => r.fields['replyTo'] == e.id);
     return PageFrame(
-      label(modules[e.kind]!.label),
+      e.kind == Kind.leave && m.role.manages
+          ? tr2('Review leave request', 'مراجعة طلب الإجازة')
+          : label(modules[e.kind]!.label),
       ListView(
         padding: const EdgeInsets.all(18),
         children: [

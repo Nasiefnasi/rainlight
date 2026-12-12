@@ -36,6 +36,56 @@ final demoTeam = [
     ),
 ];
 
+List<Entry> demoLeaveRequests(DateTime now) {
+  String day(int offset) =>
+      now.add(Duration(days: offset)).toIso8601String().split('T').first;
+  return [
+    for (final (role, start, reason, reasonAr) in [
+      (Role.designer3d, 5, 'Personal appointment.', 'موعد شخصي.'),
+      (Role.graphicDesigner, 8, 'Family commitment.', 'التزام عائلي.'),
+      (Role.sales, 11, 'Planned annual leave.', 'إجازة سنوية مخططة.'),
+      (Role.employee, 1, 'Personal commitment.', 'التزام شخصي.'),
+      (Role.teamLeader, 2, 'Family commitments.', 'التزامات عائلية.'),
+      (Role.hr, 3, 'Planned time off.', 'إجازة مخططة.'),
+    ])
+      Entry(
+        id: 'sample-leave-${role.name}',
+        kind: Kind.leave,
+        title: 'Leave application',
+        owner: role.name,
+        projectId: '',
+        status: 'pending',
+        readers: [role.name],
+        assignees: const [],
+        fields: {
+          'titleAr': 'طلب إجازة',
+          'start': day(start),
+          'due': day(start + 1),
+          'leaveType': role == Role.designer3d
+              ? 'Personal leave'
+              : 'Annual leave',
+          'leaveTypeAr': role == Role.designer3d
+              ? 'إجازة شخصية'
+              : 'إجازة سنوية',
+          'workingDays': 2,
+          'cover': role == Role.graphicDesigner ? 'Raya Saleh' : 'Sara Ahmed',
+          'reason': role == Role.graphicDesigner
+              ? 'Family visit. Project handover is complete.'
+              : reason,
+          'reasonAr': role == Role.graphicDesigner
+              ? 'زيارة عائلية. اكتمل تسليم المشروع.'
+              : reasonAr,
+          if (role == Role.graphicDesigner) ...{
+            'managerComment': 'Coverage confirmed.',
+            'managerCommentAr': 'تم تأكيد التغطية.',
+          },
+        },
+        created: now.subtract(Duration(minutes: start)),
+        updated: now.subtract(Duration(minutes: start)),
+      ),
+  ];
+}
+
 List<Entry> demoRecords() {
   final now = DateTime.now();
   String day(int offset) =>
